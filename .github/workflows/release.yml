@@ -1,0 +1,21 @@
+# Publishes a GitHub release when a version tag (v0.2.0, …) is pushed, so the release is made by GitHub's own
+# workflow account, not a person's (the owner, 4 Dec: publish as Goop). The build and every check run first; nothing is
+# attached (the OpenAI upload is the owner's, never public).
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build.py --release
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

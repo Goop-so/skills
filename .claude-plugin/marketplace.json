@@ -1,0 +1,24 @@
+{
+  "name": "goop",
+  "owner": {
+    "name": "Goop",
+    "url": "https://goop.so"
+  },
+  "description": "Goop: a design system for AI coding agents, so every screen your agent builds matches.",
+  "plugins": [
+    {
+      "name": "goop",
+      "source": "./plugins/goop",
+      "description": "Goop connects your AI coding agent to Goop's design system: a finished look, React + Tailwind components it installs, and page plans, so every screen it builds matches. It adds the Goop server (sign in with your email) and the Goop design skill.",
+      "version": "0.2.0",
+      "category": "design",
+      "tags": [
+        "design",
+        "ui",
+        "react",
+        "tailwind",
+        "mcp"
+      ]
+    }
+  ]
+}

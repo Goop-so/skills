@@ -1,0 +1,23 @@
+{
+  "name": "goop",
+  "version": "0.2.0",
+  "description": "Goop connects your AI coding agent to Goop's design system: a finished look, React + Tailwind components it installs, and page plans, so every screen it builds matches. It adds the Goop server (sign in with your email) and the Goop design skill.",
+  "author": {
+    "name": "Goop"
+  },
+  "homepage": "https://goop.so/?ref=plugin-cursor",
+  "repository": "https://github.com/goop-so/skills",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "design-system",
+    "ui",
+    "components",
+    "react",
+    "tailwind",
+    "dark-mode",
+    "frontend",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg"
+}

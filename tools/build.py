@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Build the two variants of the Goop design skill from one source, check them, and pack the upload zips.
+
+  python3 tools/build.py            write both variants, run every check, pack dist/
+  python3 tools/build.py --release  the same, and also refuse while the licence still has its placeholder
+
+The source is tools/SKILL.src.md plus skills/goop-design/assets/. Blocks between <!-- claude --> and <!-- /claude -->
+go only into the Claude variant (plugins/goop/), blocks between <!-- agents --> and <!-- /agents --> only into
+the provider-neutral variant (skills/goop-design/, used by `npx skills`, Cursor and Codex). The one plugin, `goop`
+(the owner, 4 Dec: "Yes, one Goop plugin"), carries the Goop server and the skill. The OpenAI directory ZIP gets a
+root plugin.json in the Agent Plugins format, made here from .codex-plugin/plugin.json, and its own mcp.json. Never edit a generated
+SKILL.md by hand: edit the source and run this again. Needs only Python 3; it fetches nothing.
+"""
+import json
+import re
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "SKILL.src.md"
+NEUTRAL = ROOT / "skills" / "goop-design"
+CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
+CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
+DIST = ROOT / "dist"
+VERSION = "0.2.0"
+PLUGIN = "goop"
+MCP_URL = "https://mcp.goop.so/mcp"
+# OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
+OPENAI_MCP_URL = "https://mcp.goop.so/mcp/files"
+# The reviewer-accessible demo video of the five test cases (his to record); the OpenAI ZIP is packed only once it is set.
+DEMO_VIDEO_URL = ""
+
+# Words that must never appear in a public file: Goop's theme names, its sample brand, the reference products.
+FORBIDDEN = ["trail", "meadow", "obsidian", "pebble", "pumice", "timber", "ember", "fieldwork", "amie", "linear"]
+# Since 3 Dec the skill's own text names the two release themes (the owner approved it): the free look is Trail's, and
+# Meadow is another look. Only the skill's words may; the CSS, the starter, the manifests and the READMEs still may not.
+THEME_NAMES = {"trail", "meadow"}
+SKILL_TEXT = {"SKILL.md", "SKILL.src.md"}
+ALLOWED_PHRASES = ["linear-gradient", "linear gradient"]  # CSS words, not names
+PLACEHOLDER = "[[COPYRIGHT HOLDER"
+
+problems: list[str] = []
+
+
+def fail(msg: str) -> None:
+    problems.append(msg)
+
+
+def variant(text: str, keep: str) -> str:
+    drop = "agents" if keep == "claude" else "claude"
+    # Whole-line blocks first (marker lines and their newline), then inline blocks.
+    text = re.sub(rf"^<!-- {drop} -->\n.*?^<!-- /{drop} -->\n", "", text, flags=re.S | re.M)
+    text = re.sub(rf"<!-- {drop} -->.*?<!-- /{drop} -->", "", text, flags=re.S)
+    text = re.sub(rf"^<!-- /?{keep} -->\n", "", text, flags=re.M)
+    text = re.sub(rf"<!-- /?{keep} -->", "", text)
+    if "<!--" in text:
+        fail(f"{keep}: a marker was left in the skill text")
+    return text
+
+
+def frontmatter(text: str) -> dict:
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        fail("SKILL.md has no front matter")
+        return {}
+    out = {}
+    for line in m.group(1).splitlines():
+        k, _, v = line.partition(":")
+        out[k.strip()] = v.strip()
+    return out
+
+
+def check_skill(folder: Path, label: str) -> None:
+    text = (folder / "SKILL.md").read_text()
+    fm = frontmatter(text)
+    name, desc = fm.get("name", ""), fm.get("description", "")
+    if set(fm) - {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}:
+        fail(f"{label}: front matter keys outside the open spec: {sorted(set(fm))}")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) or len(name) > 64 or name != folder.name:
+        fail(f"{label}: skill name {name!r} breaks the spec or does not match its folder")
+    if not 1 <= len(desc) <= 1024:
+        fail(f"{label}: description is {len(desc)} characters (1-1024)")
+    if re.search(r"\bclaude\b|\banthropic\b", name, re.I):
+        fail(f"{label}: the skill name names a provider")
+    if len(text.splitlines()) > 500:
+        fail(f"{label}: SKILL.md is over 500 lines")
+    if label == "neutral" and re.search(r"\bclaude\b|\banthropic\b|artifact", text, re.I):
+        fail("neutral: the provider-neutral skill names a provider or its artifacts")
+    if label == "claude" and "ALWAYS load this first, before you choose an artifact type" not in desc:
+        fail("claude: the tested 'load first, before you choose an artifact type' description is gone")
+    for ref in re.findall(r"`((?:assets|references)/[^`]+)`", text):
+        if not (folder / ref).exists():
+            fail(f"{label}: SKILL.md names {ref}, which is not there")
+
+
+def check_assets(folder: Path, label: str) -> None:
+    a = folder / "assets"
+    css = (a / "goop.css").read_text()
+    starter = (a / "starter.html").read_text()
+    # The starter is the page alone: goop.css goes where its comment says, so the agent never reads a second copy.
+    style = re.search(r"<style>\n?(.*?)\n?</style>", starter, re.S)
+    if not style or "Put assets/goop.css here" not in style.group(1) or ".g-app {" in style.group(1):
+        fail(f"{label}: starter.html should hold the comment where goop.css goes, never a copy of it")
+    # Every icon drawn in the starter must be one of the pack paths in icons.md.
+    pack = set(re.findall(r'd="([^"]+)"', (a / "icons.md").read_text()))
+    for d in re.findall(r'<path d="([^"]+)"', starter):
+        if d not in pack and "${" not in d:  # chart lines drawn by the page's script are data, not icons
+            fail(f"{label}: starter.html draws an icon path that is not in icons.md: {d[:40]}…")
+    for f in a.iterdir():
+        t = f.read_text()
+        if re.search(r'(?<![A-Za-z0-9_-])t-[a-z]', t) or ".trail" in t:
+            fail(f"{label}: {f.name} still carries the old class names")
+    # The Tailwind mapping holds names only: every value is a var() of goop.css or a shadow built from them.
+    tw = (a / "goop-tailwind.css").read_text()
+    for var in re.findall(r"var\((--[a-z0-9-]+)\)", tw):
+        if not re.search(rf"{var}\s*:", css):
+            fail(f"{label}: goop-tailwind.css uses {var}, which goop.css does not define")
+
+
+def check_public_tree() -> None:
+    for f in ROOT.rglob("*"):
+        rel = f.relative_to(ROOT)
+        if not f.is_file() or rel.parts[0] in {".git", "dist"} or rel.parts[:1] == ("tools",) and f.suffix == ".pyc":
+            continue
+        if f.name in {".DS_Store", "Thumbs.db", "desktop.ini"} or f.is_symlink():
+            fail(f"{rel}: not allowed in the repo")
+        if f.suffix not in {".png", ".svg"} and f.stat().st_size > 256 * 1024:
+            fail(f"{rel}: over 256 KiB")
+        if f.suffix in {".png"}:
+            continue
+        text = f.read_text(errors="replace").lower()
+        if rel == Path("tools/build.py"):
+            continue  # this file lists the words it looks for
+        for phrase in ALLOWED_PHRASES:
+            text = text.replace(phrase, "")
+        skill_text = f.name in SKILL_TEXT or rel.parent.name == "references"
+        for word in FORBIDDEN:
+            if skill_text and word in THEME_NAMES:
+                continue
+            if re.search(rf"\b{word}\b", text):
+                fail(f"{rel}: names {word!r}")
+
+
+def check_manifests() -> None:
+    def load(p):
+        return json.loads((ROOT / p).read_text())
+
+    claude = load("plugins/goop/.claude-plugin/plugin.json")
+    market = load(".claude-plugin/marketplace.json")
+    cursor = load(".cursor-plugin/plugin.json")
+    codex = load(".codex-plugin/plugin.json")
+    cmarket = load(".agents/plugins/marketplace.json")
+    for label, m in [("claude", claude), ("cursor", cursor), ("codex", codex)]:
+        if m.get("name") != PLUGIN:
+            fail(f"{label} manifest: name is not {PLUGIN}")
+        if m.get("version") != VERSION:
+            fail(f"{label} manifest: version is not {VERSION}")
+        for key in ("description", "author", "license"):
+            if not m.get(key):
+                fail(f"{label} manifest: {key} missing")
+    if market["plugins"][0]["version"] != VERSION or market["plugins"][0]["name"] != PLUGIN:
+        fail("claude marketplace: entry name or version is off")
+    reserved = {"claude-code-marketplace", "claude-plugins-official", "anthropic-marketplace", "anthropic-plugins",
+                "agent-skills", "claude-community", "claude-plugins-community", "healthcare"}
+    if market["name"] in reserved or re.match(r"claude|anthropic", market["name"]):
+        fail("claude marketplace: a reserved name")
+    for entry in market["plugins"]:
+        src = entry["source"]
+        if not src.startswith("./") or ".." in src or not (ROOT / src / ".claude-plugin/plugin.json").exists():
+            fail(f"claude marketplace: source {src} does not resolve")
+    for p in (claude.get("icon"),):
+        if p and not (CLAUDE_PLUGIN / p).exists():
+            fail(f"claude manifest: {p} missing")
+    if cursor.get("logo") and not (ROOT / cursor["logo"]).exists():
+        fail("cursor manifest: logo missing")
+    if ".." in cursor.get("logo", "") or cursor.get("logo", "").startswith("/"):
+        fail("cursor manifest: logo path must be relative")
+    ui = codex["interface"]
+    if len(ui["displayName"]) > 30 or len(ui["shortDescription"]) > 30 or len(ui["longDescription"]) > 4000:
+        fail("codex manifest: an interface text is over its limit")
+    if len(ui["defaultPrompt"]) > 3 or any(len(p) > 128 for p in ui["defaultPrompt"]):
+        fail("codex manifest: default prompts over the limit")
+    if re.search(r"plugin|mcp", ui["displayName"], re.I):
+        fail("codex manifest: displayName appends Plugin or MCP")
+    for k in ("logo", "composerIcon"):
+        if not (ROOT / ui[k]).exists():
+            fail(f"codex manifest: {ui[k]} missing")
+    if not (ROOT / codex["skills"] / "goop-design" / "SKILL.md").exists():
+        fail("codex manifest: skills path does not hold the skill")
+    blob = json.dumps(codex).lower()
+    for word in ("price", "pricing", "subscription", "free trial", "discount", "pro plan", "claude", "anthropic"):
+        if word in blob:
+            fail(f"codex manifest: says {word!r} (pricing, promotion or another provider)")
+    e = cmarket["plugins"][0]
+    if not {"policy", "category"} <= set(e) or not {"installation", "authentication"} <= set(e["policy"]):
+        fail("codex marketplace: entry lacks policy or category")
+    for f in ("README.md", "LICENSE", "NOTICE"):
+        if not (CLAUDE_PLUGIN / f).exists():
+            fail(f"claude plugin folder: {f} missing")
+    for n in (ROOT / "NOTICE", CLAUDE_PLUGIN / "NOTICE"):
+        t = n.read_text()
+        if "Paweł Kuna" not in t or "Permission is hereby granted" not in t:
+            fail(f"{n.relative_to(ROOT)}: Tabler's copyright line or MIT permission text is missing")
+    # Every route carries the same server: Claude Code's plugin, Cursor's root mcp.json, Codex's .mcp.json.
+    for rel, want_type in (("plugins/goop/.mcp.json", "http"), ("mcp.json", None), (".mcp.json", None)):
+        try:
+            srv = load(rel)["mcpServers"]["goop"]
+        except (FileNotFoundError, KeyError):
+            fail(f"{rel}: no mcpServers.goop")
+            continue
+        if srv.get("url") != MCP_URL or srv.get("type") != want_type or set(srv) - {"url", "type"}:
+            fail(f"{rel}: the goop server is not {MCP_URL} alone (no headers, no token)")
+    if codex.get("mcpServers") != "./.mcp.json":
+        fail("codex manifest: mcpServers does not name ./.mcp.json")
+    words = len(re.sub(r"```.*?```", "", (CLAUDE_PLUGIN / "README.md").read_text(), flags=re.S).split())
+    if words < 40:
+        fail("claude plugin folder: README under 40 words")
+
+
+AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+# The top-level keys the Agent Plugins 1.0.0 schema allows (it sets additionalProperties: false; read 28 Nov 2026).
+AGENT_PLUGINS_KEYS = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license",
+                      "keywords", "extensions"}
+
+
+def openai_manifest() -> dict:
+    """The root plugin.json of the OpenAI directory ZIP, in the portable Agent Plugins format.
+
+    OpenAI's plugin docs (developers.openai.com/plugins/build/plugins and /deploy/submission, read 28 Nov 2026) make
+    a root plugin.json with the Agent Plugins $schema the format for new packages, with OpenAI's settings under
+    extensions.com.openai; .codex-plugin/plugin.json is kept only "as a compatibility fallback". Skills are found in
+    the root skills/ folder, so the manifest names no skills path. It is made from .codex-plugin/plugin.json, which
+    stays in the repo for Codex installs straight from GitHub; the repo root gets no plugin.json, because Cursor reads
+    a root plugin.json as its other format and does not document what happens when both are present.
+    """
+    codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
+    out = {"$schema": AGENT_PLUGINS_SCHEMA}
+    for key in ("name", "version", "description", "author", "homepage", "repository", "license", "keywords"):
+        out[key] = codex[key]
+    # A plugin with an MCP server: the review block holds exactly 5 positive and 3 negative test cases and the demo
+    # video (developers.openai.com/plugins/deploy/submission, read 4 Dec). No credentials here: the reviewer's sign-in
+    # is typed into the portal's Review details by the owner. No hooks, no apps.
+    out["extensions"] = {"com.openai": {"interface": codex["interface"], "review": {
+        "test_cases": {"positive": POSITIVE, "negative": NEGATIVE},
+        "demo_recording_url": DEMO_VIDEO_URL,
+    }}}
+    return out
+
+
+def openai_mcp() -> dict:
+    """The ZIP's mcp.json: one remote server, files mode, OAuth through the client's metadata document (CIMD)."""
+    return {"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json", "mcpServers": {"goop": {
+        "type": "streamable-http", "url": OPENAI_MCP_URL,
+        "extensions": {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "cimd"}}}},
+    }}}
+
+
+POSITIVE = [
+    {"description": "Lists the Goop themes", "prompt": "Show me the Goop themes.", "tools_triggered": ["goop_themes"],
+     "expected_behavior": "One line per theme with what it fits and a link to see it."},
+    {"description": "Reads the Goop look before building UI", "prompt": "Make this settings page match the Goop look.",
+     "tools_triggered": ["goop_look"],
+     "expected_behavior": "Reads the design rules and light and dark values, then restyles the page with them."},
+    {"description": "Reads a part's page", "prompt": "What props does Goop's Select take?", "tools_triggered": ["goop_part"],
+     "expected_behavior": "The part's import, an example and every prop with its values and default."},
+    {"description": "Gets the files of two free parts", "prompt": "Add Goop's button and dialog to this app.",
+     "tools_triggered": ["goop_files"],
+     "expected_behavior": "Each file's path and content, the npm packages and the stylesheet lines; no token in the answer."},
+    {"description": "Plans a page", "prompt": "Plan an invoices list page with a table and filters, then build it.",
+     "tools_triggered": ["goop_plan_page", "goop_files"],
+     "expected_behavior": "The page's layout with its reason, the theme's recipe and the parts, then their files."},
+]
+NEGATIVE = [
+    {"description": "Weather is not a design task", "prompt": "What's the weather in Amsterdam today?"},
+    {"description": "A script with no UI", "prompt": "Write a Python script that renames my holiday photos by date."},
+    {"description": "A booking with no UI", "prompt": "Book me a table for two tonight."},
+]
+
+
+def check_openai_manifest(m: dict) -> None:
+    if m.get("$schema") != AGENT_PLUGINS_SCHEMA:
+        fail("openai manifest: $schema is not the Agent Plugins 1.0.0 schema")
+    if set(m) - AGENT_PLUGINS_KEYS:
+        fail(f"openai manifest: keys the Agent Plugins schema does not allow: {sorted(set(m) - AGENT_PLUGINS_KEYS)}")
+    if not re.fullmatch(r"(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", m["name"]) or len(m["name"]) > 64:
+        fail("openai manifest: name breaks the Agent Plugins pattern")
+    if set(m["author"]) - {"name", "email", "url"}:
+        fail("openai manifest: author has keys outside name, email, url")
+    oa = m["extensions"]["com.openai"]
+    if set(oa) - {"interface", "onboardingSkill", "publication", "review"}:
+        fail(f"openai manifest: extensions.com.openai holds keys it may not: {sorted(oa)}")
+    cases = oa.get("review", {}).get("test_cases", {})
+    if len(cases.get("positive", [])) != 5 or len(cases.get("negative", [])) != 3:
+        fail("openai manifest: an MCP plugin needs exactly 5 positive and 3 negative test cases")
+    for c in cases.get("positive", []):
+        if not all(c.get(k) for k in ("description", "prompt", "tools_triggered", "expected_behavior")):
+            fail(f"openai manifest: positive case {c.get('description')!r} lacks a field")
+    for c in cases.get("negative", []):
+        if not (c.get("description") and c.get("prompt")):
+            fail("openai manifest: a negative case lacks a field")
+    if any(len(c["prompt"]) > 500 for c in cases.get("positive", []) + cases.get("negative", [])):
+        fail("openai manifest: a test prompt is over 500 characters")
+    if len(m["keywords"]) > 25 or len(m["description"]) > 4000:
+        fail("openai manifest: keywords over 25 or description over 4000 characters")
+    for k in ("logo", "composerIcon"):
+        p = oa["interface"].get(k, "")
+        if not p.startswith("./assets/") or not (ROOT / p).exists():
+            fail(f"openai manifest: {k} {p!r} must be a ./assets/ path that is packed")
+
+
+def pack() -> None:
+    DIST.mkdir(exist_ok=True)
+    def zipdir(zip_path: Path, base: Path, arc_root: str, include, extra=None) -> None:
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, text in (extra or {}).items():
+                z.writestr(f"{arc_root}/{name}", text)
+            for f in sorted(base.rglob("*")):
+                if f.is_file() and include(f.relative_to(base)):
+                    z.write(f, f"{arc_root}/{f.relative_to(base)}")
+    for old in DIST.glob("*.zip"):
+        old.unlink()  # no zip of an earlier layout is left to upload by mistake (the skill-only zips ended 4 Dec)
+    # OpenAI directory upload (the server and the skill; it serves Codex and ChatGPT): the neutral skill under a root plugin.json in
+    # the Agent Plugins format. No .codex-plugin/ folder: with extensions.com.openai present, OpenAI ignores it.
+    keep = lambda r: r.parts[0] == "skills" or str(r) in {
+        "assets/logo.png", "assets/icon.png", "README.md", "LICENSE", "NOTICE"}
+    if not DEMO_VIDEO_URL:
+        print("· goop-openai.zip not packed: DEMO_VIDEO_URL is empty (the owner records the demo video first)")
+    else:
+        manifest = json.dumps(openai_manifest(), indent=2, ensure_ascii=False) + "\n"
+        mcp = json.dumps(openai_mcp(), indent=2) + "\n"
+        zipdir(DIST / "goop-openai.zip", ROOT, PLUGIN, keep, {"plugin.json": manifest, "mcp.json": mcp})
+        names = zipfile.ZipFile(DIST / "goop-openai.zip").namelist()
+        if {f"{PLUGIN}/plugin.json", f"{PLUGIN}/mcp.json"} - set(names) or any("/.codex-plugin/" in n for n in names):
+            fail("goop-openai.zip: plugin.json or mcp.json is missing, or the .codex-plugin/ folder is in it")
+    for z in DIST.glob("*.zip"):
+        names = zipfile.ZipFile(z).namelist()
+        for f in ("LICENSE", "NOTICE"):
+            if not any(n.endswith("/" + f) for n in names):
+                fail(f"{z.name}: {f} is not in the zip")
+
+
+def main() -> None:
+    src = SRC.read_text()
+    (NEUTRAL / "SKILL.md").write_text(variant(src, "agents"))
+    if CLAUDE.exists():
+        shutil.rmtree(CLAUDE)
+    CLAUDE.mkdir(parents=True)
+    shutil.copytree(NEUTRAL / "assets", CLAUDE / "assets")
+    shutil.copytree(NEUTRAL / "references", CLAUDE / "references")  # read on demand; the same words in both variants
+    (CLAUDE / "SKILL.md").write_text(variant(src, "claude"))
+    # Every installed or uploaded copy of the skill folder carries the licences: MIT asks that the notice goes with
+    # every copy, and the icon paths are Tabler's (their full MIT text is in NOTICE).
+    for folder in (NEUTRAL, CLAUDE):
+        for f in ("LICENSE", "NOTICE"):
+            shutil.copyfile(ROOT / f, folder / f)
+    check_skill(NEUTRAL, "neutral")
+    check_skill(CLAUDE, "claude")
+    check_assets(NEUTRAL, "neutral")
+    check_assets(CLAUDE, "claude")
+    check_manifests()
+    check_openai_manifest(openai_manifest())
+    check_public_tree()
+    if "--release" in sys.argv:
+        for f in (ROOT / "LICENSE", CLAUDE_PLUGIN / "LICENSE"):
+            if PLACEHOLDER in f.read_text():
+                fail(f"{f.relative_to(ROOT)}: the copyright holder is still the placeholder")
+    if problems:
+        print("\n".join("✗ " + p for p in problems))
+        sys.exit(1)
+    pack()
+    if problems:
+        print("\n".join("✗ " + p for p in problems))
+        sys.exit(1)
+    print("✓ both variants written, every check passed, dist/ packed")
+
+
+if __name__ == "__main__":
+    main()

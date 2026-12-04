@@ -1,0 +1,45 @@
+{
+  "name": "goop",
+  "version": "0.2.0",
+  "description": "Goop connects your AI coding agent to Goop's design system: a finished look, React + Tailwind components it installs, and page plans, so every screen it builds matches. It adds the Goop server (sign in with your email) and the Goop design skill.",
+  "author": {
+    "name": "Goop",
+    "url": "https://goop.so"
+  },
+  "homepage": "https://goop.so/?ref=plugin-codex",
+  "repository": "https://github.com/goop-so/skills",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "design-system",
+    "ui",
+    "components",
+    "react",
+    "tailwind",
+    "dark-mode",
+    "frontend",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Goop",
+    "shortDescription": "Matching UI for your agent",
+    "longDescription": "Goop connects your AI coding agent to Goop's design system, so the screens it builds look finished and stay consistent. After you sign in with your email, your agent can read the Goop look (the design rules and exact light and dark values), see Goop's themes, read any part's page (its import, an example and its props), install parts into a React + Tailwind app after a dry run that lists every file, update installed parts with each change shown first, and plan a page or a whole app: its layout, the theme's recipe and the parts to install. The Goop design skill comes with it and works before you sign in. Page plans and most parts need a paid Goop plan; on a free account those tools say so.",
+    "developerName": "Goop",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://goop.so/?ref=plugin-codex",
+    "privacyPolicyURL": "https://goop.so/privacy",
+    "defaultPrompt": [
+      "Show me the Goop themes.",
+      "Add Goop's button and dialog to this app.",
+      "Plan an invoices list page with a table and filters, then build it."
+    ],
+    "brandColor": "#004434",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/icon.png",
+    "supportURL": "https://goop.so/support",
+    "termsOfServiceURL": "https://goop.so/terms"
+  },
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,203 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.png">
+  <img alt="A page in the Goop look: a calm overview page with a sidebar, four stat cards, a balance chart and a list of bills." src="assets/readme/banner-light.png" width="100%">
+</picture>
+
+# Goop
+
+**A design system for your AI coding agent, so screen ten matches screen one.**
+
+[![MIT licence for the skill](https://img.shields.io/badge/skill-MIT-123fe3?style=flat-square)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Goop-so/skills?style=flat-square&color=123fe3&label=release)](https://github.com/Goop-so/skills/releases/latest)
+[![Works in Claude Code, Cursor and Codex](https://img.shields.io/badge/works%20in-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-5e5e60?style=flat-square)](#install)
+
+[Install](#install) · [Try it](#try-it) · [What is inside](#what-is-inside) · [FAQ](#faq) · [goop.so](https://goop.so/?ref=plugin-readme)
+
+</div>
+
+The Goop plugin connects your agent to Goop: a finished look, React + Tailwind components it installs, and page plans.
+It adds two things:
+
+- **The Goop server** (`https://mcp.goop.so/mcp`). Your agent reads the Goop look and Goop's themes, reads any part's
+  page, installs parts into your app after a dry run that lists every file, updates them with each change shown first,
+  and plans a page or a whole app. You sign in with your email the first time a Goop tool is used.
+- **The Goop design skill**, MIT-licensed: the look as rules and plain CSS, so even a single HTML page comes back in it,
+  before you sign in too.
+
+```
+/plugin install goop --marketplace goop-so/skills
+```
+
+That is Claude Code. Cursor and Codex are under [Install](#install).
+
+## Same request, with and without Goop
+
+The same freelance dashboard, asked for twice with the same model. The only difference: the second time, Goop was on.
+
+<table>
+  <tr>
+    <th width="50%">Without Goop</th>
+    <th width="50%">With Goop</th>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/without-skill.jpg" alt="The agent's own default: a serif title, uppercase labels and plain boxes." width="100%"></td>
+    <td><img src="assets/readme/with-skill.jpg" alt="The Goop look: compact stat cards, a table of unpaid invoices with status pills, and a list of upcoming deadlines." width="100%"></td>
+  </tr>
+  <tr>
+    <td>The agent's own default: a serif title, uppercase labels and plain boxes.</td>
+    <td>A light-grey frame, white cards with hairline edges, 13 px Inter, pill buttons and one blue accent.</td>
+  </tr>
+</table>
+
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | The Goop server and the Goop design skill in one plugin. |
+| **Who it is for** | People who build apps, dashboards and tools with an AI coding agent and want every screen to look like one product. |
+| **Works with** | Claude Code, Cursor and Codex. In the Claude app and ChatGPT, add Goop as a connector: [goop.so/docs/connect](https://goop.so/docs/connect?ref=plugin-readme). |
+| **Account** | A Goop account, made the first time you sign in. On a free account the look, the themes and the free parts work; page plans and most parts need a paid plan ([goop.so/pricing](https://goop.so/pricing?ref=plugin-readme)). |
+| **Licence** | The skill: MIT. Goop's parts: Goop's terms ([goop.so/terms](https://goop.so/terms)). |
+| **Made by** | Goop ([goop.so](https://goop.so/?ref=plugin-readme)), independent and not affiliated with Anthropic, Anysphere or OpenAI. |
+
+## Install
+
+<details open>
+<summary><b>Claude Code</b>: as a plugin from Goop's own marketplace</summary>
+<br>
+
+One step on Claude Code 2.1.275 or later:
+
+```
+/plugin install goop --marketplace goop-so/skills
+```
+
+or in two steps from the terminal:
+
+```bash
+claude plugin marketplace add goop-so/skills
+```
+
+```bash
+claude plugin install goop@goop
+```
+
+Then `/mcp`, pick **goop**, Authenticate, and sign in with your email.
+
+</details>
+
+<details>
+<summary><b>Codex</b>: from the same repository</summary>
+<br>
+
+```bash
+codex plugin marketplace add goop-so/skills
+```
+
+Then install **Goop** from the Goop marketplace in Codex's plugin list, and sign in when Codex asks (or
+`codex mcp login goop`).
+
+</details>
+
+<details>
+<summary><b>Cursor</b>: from the Cursor Marketplace, or as a local plugin</summary>
+<br>
+
+Install **Goop** from the Cursor Marketplace once it is listed, or clone this repository into
+`~/.cursor/plugins/local/goop` and reload the window. Cursor shows "Needs login" beside goop: click it and sign in.
+
+</details>
+
+## Try it
+
+| | Prompt |
+|---|---|
+| 1 | "Show me the Goop themes." |
+| 2 | "Add Goop's button and dialog to this app." |
+| 3 | "Plan an invoices list page with a table and filters, then build it." |
+| 4 | "Make me a dashboard to track my freelance work: hours this week, unpaid invoices and upcoming deadlines." |
+
+## What is inside
+
+| File | What it is |
+|---|---|
+| [`plugins/goop/.mcp.json`](plugins/goop/.mcp.json), [`mcp.json`](mcp.json), [`.mcp.json`](.mcp.json) | The Goop server's address for Claude Code, Cursor and Codex. No key or token: you sign in. |
+| [`SKILL.md`](skills/goop-design/SKILL.md) | The skill: when to load it, how to build, and the rules for colour, surfaces, type, density, buttons, lists, choices, charts, motion, light and dark, and phone width. |
+| [`goop.css`](skills/goop-design/assets/goop.css) | The look: every token for light and dark, and the core parts as plain CSS classes. Scoped to `.goop`, so it also works inside a host page. |
+| [`goop-tailwind.css`](skills/goop-design/assets/goop-tailwind.css) | For Tailwind CSS v4: gives Tailwind the look's names (`bg-background`, `text-muted-foreground`, `rounded-card` …). Names only; the values stay in `goop.css`. |
+| [`starter.html`](skills/goop-design/assets/starter.html) | A working overview page built from those classes, with a light/dark switch. The banner at the top of this page is a picture of it. |
+| [`icons.md`](skills/goop-design/assets/icons.md) | 33 outline icons from an open icon pack, copied unchanged. |
+| [`DESIGN.md`](DESIGN.md) | The same look as a DESIGN.md file (tokens in YAML front matter, rules in prose), for tools that read that format. |
+
+Two variants of the same skill ship here, written from one source (`tools/SKILL.src.md`, built by
+`python3 tools/build.py`): `skills/goop-design/` is provider-neutral (Cursor and Codex), and `plugins/goop/` adds one
+section for Claude's artifacts (Claude Code).
+
+## What it runs, sends and fetches
+
+- **The server:** once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan
+  and counts the day's installs; it never sees your app's files. Install commands fetch the parts from
+  `registry.goop.so`, each command shown to you before it runs. Privacy: [goop.so/privacy](https://goop.so/privacy).
+- **The skill:** instructions and stylesheets only. In a project it has your agent self-host Inter or use the system
+  font, because a court has held that loading Google Fonts without the visitor's consent breaches the GDPR. Only where a
+  platform allows no other font host (a Claude artifact) do pages load Inter from Google Fonts. Pages may also load one
+  charting library at a pinned version from jsDelivr when they are viewed.
+
+## FAQ
+
+<details>
+<summary><b>Do I need an account?</b></summary>
+<br>
+
+For the server, yes: a Goop account, made the first time you sign in with your email. The skill works without one.
+
+</details>
+
+<details>
+<summary><b>What is free?</b></summary>
+<br>
+
+The skill (MIT), and on a free Goop account the look, the themes and each theme's free parts (its tokens, primitive and
+form parts, app frame and page body). Page plans and the other parts need a paid Goop plan; those tools say so when
+asked. Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-readme).
+
+</details>
+
+<details>
+<summary><b>Does it need Tailwind?</b></summary>
+<br>
+
+Goop's parts are React + Tailwind CSS v4. The skill alone also works for a single HTML page with the plain CSS classes in
+`goop.css`.
+
+</details>
+
+<details>
+<summary><b>I see two sets of Goop tools.</b></summary>
+<br>
+
+Goop is connected twice, say this plugin and a Goop connector in claude.ai. Turn one off.
+
+</details>
+
+<details>
+<summary><b>A page came back in a different style. What now?</b></summary>
+<br>
+
+Say "use the Goop look" in the chat, or check that the plugin is switched on in your tool.
+
+</details>
+
+## Support
+
+Questions and problems: [open an issue](https://github.com/goop-so/skills/issues) or see
+[goop.so/support](https://goop.so/support). More about Goop: [goop.so](https://goop.so/?ref=plugin-readme).
+
+## Licence
+
+The skill and this repository: MIT, see [LICENSE](LICENSE). The icon paths come from an open icon pack under the MIT
+licence and the Inter font is under the SIL Open Font License; both are credited in [NOTICE](NOTICE). Goop's parts,
+installed through the server, are under Goop's own terms: [goop.so/terms](https://goop.so/terms).
