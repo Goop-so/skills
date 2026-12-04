@@ -35,7 +35,8 @@ That is Claude Code. Cursor and Codex are under [Install](#install).
 
 ## Same request, with and without Goop
 
-The same freelance dashboard, asked for twice with the same model. The only difference: the second time, Goop was on.
+We asked Claude Sonnet 5.5 for the same usage-analytics dashboard twice, with the same prompt. The second time, Goop was
+connected, with Trail. Neither result was edited by hand.
 
 <table>
   <tr>
@@ -43,12 +44,12 @@ The same freelance dashboard, asked for twice with the same model. The only diff
     <th width="50%">With Goop</th>
   </tr>
   <tr>
-    <td><img src="assets/readme/without-skill.jpg" alt="The agent's own default: a serif title, uppercase labels and plain boxes." width="100%"></td>
-    <td><img src="assets/readme/with-skill.jpg" alt="The Goop look: compact stat cards, a table of unpaid invoices with status pills, and a list of upcoming deadlines." width="100%"></td>
+    <td><img src="assets/readme/without-skill.jpg" alt="Sonnet's own look: a sidebar, a row of range tabs, four stat cards with sparklines and four charts." width="100%"></td>
+    <td><img src="assets/readme/with-skill.jpg" alt="Trail's look: the app frame, a date range and Save report, four stat cards and four weekly charts." width="100%"></td>
   </tr>
   <tr>
-    <td>The agent's own default: a serif title, uppercase labels and plain boxes.</td>
-    <td>A light-grey frame, white cards with hairline edges, 13 px Inter, pill buttons and one blue accent.</td>
+    <td>Sonnet's own look, a tidy dashboard of its own making.</td>
+    <td>Trail's app frame, date range, saved reports, cards and charts, so every screen it adds matches.</td>
   </tr>
 </table>
 
