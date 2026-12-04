@@ -44,8 +44,8 @@ built from Goop's parts, one of the apps you can start from with Goop.
     <th width="50%">With Goop</th>
   </tr>
   <tr>
-    <td><img src="assets/readme/without-skill.jpg" alt="Sonnet's own look: a sidebar, a row of range tabs, four stat cards with sparklines and four charts." width="100%"></td>
-    <td><img src="assets/readme/with-skill.jpg" alt="Goop's usage-analytics showcase app: a trial notice, range tabs and a date range, four stat cards with sparklines, and a daily chart of active accounts and interviews." width="100%"></td>
+    <td><img src="assets/readme/usage-analytics-without-goop.jpg" alt="Sonnet's own look: a sidebar, a row of range tabs, four stat cards with sparklines and four charts." width="100%"></td>
+    <td><img src="assets/readme/usage-analytics-with-goop.jpg" alt="Goop's usage-analytics showcase app: a trial notice, range tabs and a date range, four stat cards with sparklines, and a daily chart of active accounts and interviews." width="100%"></td>
   </tr>
   <tr>
     <td>Sonnet's own look, a tidy dashboard of its own making.</td>
