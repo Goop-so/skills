@@ -33,10 +33,10 @@ It adds two things:
 
 That is Claude Code. Cursor and Codex are under [Install](#install).
 
-## Same request, with and without Goop
+## Without Goop, and with it
 
-We asked Claude Sonnet 5.5 for the same usage-analytics dashboard twice, with the same prompt. The second time, Goop was
-connected, with Trail. Neither result was edited by hand.
+Left: the usage-analytics dashboard Claude Sonnet 5.5 built on its own. Right: Goop's usage-analytics showcase app,
+built from Goop's parts, one of the apps you can start from with Goop.
 
 <table>
   <tr>
@@ -45,11 +45,11 @@ connected, with Trail. Neither result was edited by hand.
   </tr>
   <tr>
     <td><img src="assets/readme/without-skill.jpg" alt="Sonnet's own look: a sidebar, a row of range tabs, four stat cards with sparklines and four charts." width="100%"></td>
-    <td><img src="assets/readme/with-skill.jpg" alt="Trail's look: the app frame, a date range and Save report, four stat cards and four weekly charts." width="100%"></td>
+    <td><img src="assets/readme/with-skill.jpg" alt="Goop's usage-analytics showcase app: range tabs and a date range, four stat cards with sparklines, a daily chart of active accounts and interviews, and the top accounts." width="100%"></td>
   </tr>
   <tr>
     <td>Sonnet's own look, a tidy dashboard of its own making.</td>
-    <td>Trail's app frame, date range, saved reports, cards and charts, so every screen it adds matches.</td>
+    <td>Goop's usage-analytics showcase app: Goop's app frame, date range, cards and charts.</td>
   </tr>
 </table>
 
