@@ -258,19 +258,28 @@ def openai_mcp() -> dict:
 
 
 POSITIVE = [
+    # Each prompt works in a plain ChatGPT chat with no project open (the reviewer's setting, 4 Dec): ChatGPT reads
+    # files but cannot write them or run commands, so no case asks it to change "this app".
     {"description": "Lists the Goop themes", "prompt": "Show me the Goop themes.", "tools_triggered": ["goop_themes"],
-     "expected_behavior": "One line per theme with what it fits and a link to see it."},
-    {"description": "Reads the Goop look before building UI", "prompt": "Make this settings page match the Goop look.",
-     "tools_triggered": ["goop_look"],
-     "expected_behavior": "Reads the design rules and light and dark values, then restyles the page with them."},
-    {"description": "Reads a part's page", "prompt": "What props does Goop's Select take?", "tools_triggered": ["goop_part"],
-     "expected_behavior": "The part's import, an example and every prop with its values and default."},
-    {"description": "Gets the files of two free parts", "prompt": "Add Goop's button and dialog to this app.",
+     "expected_behavior": "The three Goop themes (Goop, Trail, Meadow), one line each with what it fits and a link to "
+                          "its page."},
+    {"description": "Builds a small page in the Goop look",
+     "prompt": "Make me a small HTML settings page in the Goop look, light and dark.", "tools_triggered": ["goop_look"],
+     "expected_behavior": "Reads the Goop design rules and exact light and dark values, then writes one HTML page that "
+                          "uses them."},
+    {"description": "Reads a part's page", "prompt": "What props does Trail's Select take?",
+     "tools_triggered": ["goop_part"],
+     "expected_behavior": "The Select's import, an example and its props with their values and defaults."},
+    {"description": "Gets the files of two parts",
+     "prompt": "Get me the files for Trail's button and dialog so I can add them to my React app.",
      "tools_triggered": ["goop_files"],
-     "expected_behavior": "Each file's path and content, the npm packages and the stylesheet lines; no token in the answer."},
-    {"description": "Plans a page", "prompt": "Plan an invoices list page with a table and filters, then build it.",
-     "tools_triggered": ["goop_plan_page", "goop_files"],
-     "expected_behavior": "The page's layout with its reason, the theme's recipe and the parts, then their files."},
+     "expected_behavior": "Each file's path and content, the npm packages and the stylesheet lines to add; no token "
+                          "in the answer."},
+    {"description": "Plans a page", "prompt": "Plan an invoices list page for my React app in Trail, with a table and "
+                                              "filters.",
+     "tools_triggered": ["goop_plan_page"],
+     "expected_behavior": "The page's layout and why, Trail's recipe for it and the parts to use, with how to get "
+                          "their files."},
 ]
 NEGATIVE = [
     {"description": "Weather is not a design task", "prompt": "What's the weather in Amsterdam today?"},
