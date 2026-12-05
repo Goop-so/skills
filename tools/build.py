@@ -284,7 +284,7 @@ POSITIVE = [
 NEGATIVE = [
     {"description": "Weather is not a design task", "prompt": "What's the weather in Amsterdam today?"},
     {"description": "A script with no UI", "prompt": "Write a Python script that renames my holiday photos by date."},
-    {"description": "A booking with no UI", "prompt": "Book me a table for two tonight."},
+    {"description": "A booking with no UI", "prompt": "Book me a table for two in Amsterdam tonight."},
 ]
 
 
