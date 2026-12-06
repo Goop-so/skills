@@ -113,6 +113,18 @@ beside goop: click it and sign in.
 
 </details>
 
+<details>
+<summary><b>Gemini CLI</b>: as an extension</summary>
+<br>
+
+```bash
+gemini extensions install https://github.com/Goop-so/skills
+```
+
+Restart Gemini CLI, then run `/mcp auth goop` and sign in. The extension adds the Goop server and the design skill.
+
+</details>
+
 ## Try it
 
 | | Prompt |
@@ -127,6 +139,7 @@ beside goop: click it and sign in.
 | File | What it is |
 |---|---|
 | [`plugins/goop/.mcp.json`](plugins/goop/.mcp.json), [`mcp.json`](mcp.json), [`.mcp.json`](.mcp.json) | The Goop server's address for Claude Code, Grok Build and Codex. No key or token: you sign in. |
+| [`gemini-extension.json`](gemini-extension.json) | The same server and skill as a Gemini CLI extension. |
 | [`SKILL.md`](skills/goop-design/SKILL.md) | The skill: when to load it, how to build, and the rules for colour, surfaces, type, density, buttons, lists, choices, charts, motion, light and dark, and phone width. |
 | [`goop.css`](skills/goop-design/assets/goop.css) | The look: every token for light and dark, and the core parts as plain CSS classes. Scoped to `.goop`, so it also works inside a host page. |
 | [`goop-tailwind.css`](skills/goop-design/assets/goop-tailwind.css) | For Tailwind CSS v4: gives Tailwind the look's names (`bg-background`, `text-muted-foreground`, `rounded-card` …). Names only; the values stay in `goop.css`. |

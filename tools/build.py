@@ -160,6 +160,9 @@ def check_manifests() -> None:
         for key in ("description", "author", "license"):
             if not m.get(key):
                 fail(f"{label} manifest: {key} missing")
+    gemini = load("gemini-extension.json")  # Gemini CLI's gallery reads it at the root (geminicli.com, read 6 Dec)
+    if gemini.get("name") != PLUGIN or gemini.get("version") != VERSION or "httpUrl" not in gemini["mcpServers"][PLUGIN]:
+        fail("gemini manifest: name, version or server address is off")
     if market["plugins"][0]["version"] != VERSION or market["plugins"][0]["name"] != PLUGIN:
         fail("claude marketplace: entry name or version is off")
     reserved = {"claude-code-marketplace", "claude-plugins-official", "anthropic-marketplace", "anthropic-plugins",
