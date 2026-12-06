@@ -125,6 +125,19 @@ Restart Gemini CLI, then run `/mcp auth goop` and sign in. The extension adds th
 
 </details>
 
+<details>
+<summary><b>Any agent that reads SKILL.md</b>: the design skill alone, with the skills CLI</summary>
+<br>
+
+```bash
+npx skills add goop-so/skills
+```
+
+This adds the MIT design skill only (`skills/goop-design`), with no server and no sign-in, to Claude Code, Codex,
+Grok Build and the other agents the skills CLI supports. For Goop's parts and page plans, add the plugin above.
+
+</details>
+
 ## Try it
 
 | | Prompt |
