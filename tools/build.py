@@ -30,7 +30,7 @@ MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
 OPENAI_MCP_URL = "https://mcp.goop.so/mcp/files"
 # The reviewer-accessible demo video of the five test cases (his to record); the OpenAI ZIP is packed only once it is set.
-DEMO_VIDEO_URL = ""
+DEMO_VIDEO_URL = "https://youtu.be/t9A_QLgLA1M"
 
 # Words that must never appear in a public file: Goop's theme names, its sample brand, the reference products.
 FORBIDDEN = ["trail", "meadow", "obsidian", "pebble", "pumice", "timber", "ember", "fieldwork", "amie", "linear"]
