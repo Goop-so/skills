@@ -12,7 +12,7 @@
 
 [![MIT licence for the skill](https://img.shields.io/badge/skill-MIT-123fe3?style=flat-square)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Goop-so/skills?style=flat-square&color=123fe3&label=release)](https://github.com/Goop-so/skills/releases/latest)
-[![Works in Claude Code, Cursor and Codex](https://img.shields.io/badge/works%20in-Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20Codex-5e5e60?style=flat-square)](#install)
+[![Works in Claude Code, Grok Build (formerly Cursor) and Codex](https://img.shields.io/badge/works%20in-Claude%20Code%20%C2%B7%20Grok%20Build%20%C2%B7%20Codex-5e5e60?style=flat-square)](#install)
 
 [Install](#install) · [Try it](#try-it) · [What is inside](#what-is-inside) · [FAQ](#faq) · [goop.so](https://goop.so/?ref=plugin-readme)
 
@@ -31,7 +31,7 @@ It adds two things:
 /plugin install goop --marketplace goop-so/skills
 ```
 
-That is Claude Code. Cursor and Codex are under [Install](#install).
+That is Claude Code. Grok Build (formerly Cursor) and Codex are under [Install](#install).
 
 ## Without Goop, and with it
 
@@ -59,7 +59,7 @@ built from Goop's parts, one of the apps you can start from with Goop.
 |---|---|
 | **What it is** | The Goop server and the Goop design skill in one plugin. |
 | **Who it is for** | People who build apps, dashboards and tools with an AI coding agent and want every screen to look like one product. |
-| **Works with** | Claude Code, Cursor and Codex. In the Claude app and ChatGPT, add Goop as a connector: [goop.so/docs/connect](https://goop.so/docs/connect?ref=plugin-readme). |
+| **Works with** | Claude Code, Grok Build (formerly Cursor) and Codex. In the Claude app and ChatGPT, add Goop as a connector: [goop.so/docs/connect](https://goop.so/docs/connect?ref=plugin-readme). |
 | **Account** | A Goop account, made the first time you sign in. On a free account the look, the themes and the free parts work; page plans and most parts need a paid plan ([goop.so/pricing](https://goop.so/pricing?ref=plugin-readme)). |
 | **Licence** | The skill: MIT. Goop's parts: Goop's terms ([goop.so/terms](https://goop.so/terms)). |
 | **Made by** | Goop ([goop.so](https://goop.so/?ref=plugin-readme)), independent and not affiliated with Anthropic, Anysphere or OpenAI. |
@@ -104,11 +104,12 @@ Then install **Goop** from the Goop marketplace in Codex's plugin list, and sign
 </details>
 
 <details>
-<summary><b>Cursor</b>: from the Cursor Marketplace, or as a local plugin</summary>
+<summary><b>Grok Build (formerly Cursor)</b>: from the Grok Build Marketplace, or as a local plugin</summary>
 <br>
 
-Install **Goop** from the Cursor Marketplace once it is listed, or clone this repository into
-`~/.cursor/plugins/local/goop` and reload the window. Cursor shows "Needs login" beside goop: click it and sign in.
+Install **Goop** from the Grok Build Marketplace once it is listed, or clone this repository into
+`~/.cursor/plugins/local/goop` (the folder keeps its old name) and reload the window. Grok Build shows "Needs login"
+beside goop: click it and sign in.
 
 </details>
 
@@ -125,7 +126,7 @@ Install **Goop** from the Cursor Marketplace once it is listed, or clone this re
 
 | File | What it is |
 |---|---|
-| [`plugins/goop/.mcp.json`](plugins/goop/.mcp.json), [`mcp.json`](mcp.json), [`.mcp.json`](.mcp.json) | The Goop server's address for Claude Code, Cursor and Codex. No key or token: you sign in. |
+| [`plugins/goop/.mcp.json`](plugins/goop/.mcp.json), [`mcp.json`](mcp.json), [`.mcp.json`](.mcp.json) | The Goop server's address for Claude Code, Grok Build and Codex. No key or token: you sign in. |
 | [`SKILL.md`](skills/goop-design/SKILL.md) | The skill: when to load it, how to build, and the rules for colour, surfaces, type, density, buttons, lists, choices, charts, motion, light and dark, and phone width. |
 | [`goop.css`](skills/goop-design/assets/goop.css) | The look: every token for light and dark, and the core parts as plain CSS classes. Scoped to `.goop`, so it also works inside a host page. |
 | [`goop-tailwind.css`](skills/goop-design/assets/goop-tailwind.css) | For Tailwind CSS v4: gives Tailwind the look's names (`bg-background`, `text-muted-foreground`, `rounded-card` …). Names only; the values stay in `goop.css`. |
@@ -134,7 +135,7 @@ Install **Goop** from the Cursor Marketplace once it is listed, or clone this re
 | [`DESIGN.md`](DESIGN.md) | The same look as a DESIGN.md file (tokens in YAML front matter, rules in prose), for tools that read that format. |
 
 Two variants of the same skill ship here, written from one source (`tools/SKILL.src.md`, built by
-`python3 tools/build.py`): `skills/goop-design/` is provider-neutral (Cursor and Codex), and `plugins/goop/` adds one
+`python3 tools/build.py`): `skills/goop-design/` is provider-neutral (Grok Build and Codex), and `plugins/goop/` adds one
 section for Claude's artifacts (Claude Code).
 
 ## What it runs, sends and fetches
