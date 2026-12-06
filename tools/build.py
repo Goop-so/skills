@@ -29,6 +29,8 @@ PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
 OPENAI_MCP_URL = "https://mcp.goop.so/mcp/files"
+OPENAI_AUTH_ISSUER = "https://seamless-affection-61.authkit.app"  # production WorkOS AuthKit
+OPENAI_WEBSITE = "https://goop.so/?ref=openai-plugins"
 # The reviewer-accessible demo video of the five test cases (his to record); the OpenAI ZIP is packed only once it is set.
 DEMO_VIDEO_URL = "https://youtu.be/t9A_QLgLA1M"
 
@@ -245,7 +247,10 @@ def openai_manifest() -> dict:
     # A plugin with an MCP server: the review block holds exactly 5 positive and 3 negative test cases and the demo
     # video (developers.openai.com/plugins/deploy/submission, read 4 Dec). No credentials here: the reviewer's sign-in
     # is typed into the portal's Review details by the owner. No hooks, no apps.
-    out["extensions"] = {"com.openai": {"interface": codex["interface"], "review": {
+    # The OpenAI listing counts its own visitors (the checklist's tag for this directory, 4 Dec).
+    out["homepage"] = OPENAI_WEBSITE
+    interface = {**codex["interface"], "websiteURL": OPENAI_WEBSITE}
+    out["extensions"] = {"com.openai": {"interface": interface, "review": {
         "test_cases": {"positive": POSITIVE, "negative": NEGATIVE},
         "demo_recording_url": DEMO_VIDEO_URL,
     }}}
@@ -256,31 +261,35 @@ def openai_mcp() -> dict:
     """The ZIP's mcp.json: one remote server, files mode, OAuth through the client's metadata document (CIMD)."""
     return {"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json", "mcpServers": {"goop": {
         "type": "streamable-http", "url": OPENAI_MCP_URL,
-        "extensions": {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "cimd"}}}},
+        "extensions": {"com.openai": {"auth": {
+            # The portal refuses an OAuth block without both endpoints (6 Dec upload); the production AuthKit's own
+            # metadata (mcp.goop.so's protected-resource document points to it) gives them.
+            "type": "oauth", "authorizationUrl": f"{OPENAI_AUTH_ISSUER}/oauth2/authorize",
+            "tokenUrl": f"{OPENAI_AUTH_ISSUER}/oauth2/token", "client": {"mode": "cimd"}}}},
     }}}
 
 
 POSITIVE = [
     # Each prompt works in a plain ChatGPT chat with no project open (the reviewer's setting, 4 Dec): ChatGPT reads
     # files but cannot write them or run commands, so no case asks it to change "this app".
-    {"description": "Lists the Goop themes", "prompt": "Show me the Goop themes.", "tools_triggered": ["goop_themes"],
+    {"description": "Lists the Goop themes", "prompt": "Show me the Goop themes.", "tools_triggered": "goop_themes",
      "expected_behavior": "The three Goop themes (Goop, Trail, Meadow), one line each with what it fits and a link to "
                           "its page."},
     {"description": "Builds a small page in the Goop look",
-     "prompt": "Make me a small HTML settings page in the Goop look, light and dark.", "tools_triggered": ["goop_look"],
+     "prompt": "Make me a small HTML settings page in the Goop look, light and dark.", "tools_triggered": "goop_look",
      "expected_behavior": "Reads the Goop design rules and exact light and dark values, then writes one HTML page that "
                           "uses them."},
     {"description": "Reads a part's page", "prompt": "What props does Trail's Select take?",
-     "tools_triggered": ["goop_part"],
+     "tools_triggered": "goop_part",
      "expected_behavior": "The Select's import, an example and its props with their values and defaults."},
     {"description": "Gets the files of two parts",
      "prompt": "Get me the files for Trail's button and dialog so I can add them to my React app.",
-     "tools_triggered": ["goop_files"],
+     "tools_triggered": "goop_files",
      "expected_behavior": "Each file's path and content, the npm packages and the stylesheet lines to add; no token "
                           "in the answer."},
     {"description": "Plans a page", "prompt": "Plan an invoices list page for my React app in Trail, with a table and "
                                               "filters.",
-     "tools_triggered": ["goop_plan_page"],
+     "tools_triggered": "goop_plan_page",
      "expected_behavior": "The page's layout and why, Trail's recipe for it and the parts to use, with how to get "
                           "their files."},
 ]
@@ -309,6 +318,8 @@ def check_openai_manifest(m: dict) -> None:
     for c in cases.get("positive", []):
         if not all(c.get(k) for k in ("description", "prompt", "tools_triggered", "expected_behavior")):
             fail(f"openai manifest: positive case {c.get('description')!r} lacks a field")
+        if not isinstance(c["tools_triggered"], str):
+            fail(f"openai manifest: positive case {c.get('description')!r}: tools_triggered must be one string (the portal refuses a list)")
     for c in cases.get("negative", []):
         if not (c.get("description") and c.get("prompt")):
             fail("openai manifest: a negative case lacks a field")

@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Goop",
     "shortDescription": "Matching UI for your agent",
-    "longDescription": "Goop connects your AI coding agent to Goop's design system, so the screens it builds look finished and stay consistent. After you sign in with your email, your agent can read the Goop look (the design rules and exact light and dark values), see Goop's themes, read any part's page (its import, an example and its props), install parts into a React + Tailwind app after a dry run that lists every file, update installed parts with each change shown first, and plan a page or a whole app: its layout, the theme's recipe and the parts to install. The Goop design skill comes with it and works before you sign in. Page plans and most parts need a paid Goop plan; on a free account those tools say so.",
+    "longDescription": "Goop connects your AI coding agent to Goop's design system, so the screens it builds look finished and stay consistent. After you sign in with your email, your agent can read the Goop look (the design rules and exact light and dark values), see Goop's themes, read any part's page (its import, an example and its props), install parts into a React + Tailwind app after a dry run that lists every file, update installed parts with each change shown first, and plan a page or a whole app: its layout, the theme's recipe and the parts to install. The Goop design skill comes with it and works before you sign in.",
     "developerName": "Goop",
     "category": "Developer Tools",
     "capabilities": [],
@@ -35,7 +35,7 @@
       "Add Goop's button and dialog to this app.",
       "Plan an invoices list page with a table and filters, then build it."
     ],
-    "brandColor": "#004434",
+    "brandColor": "#00ABFF",
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/icon.png",
     "supportURL": "https://goop.so/support",
