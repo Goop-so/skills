@@ -4,7 +4,7 @@
     "name": "Goop",
     "url": "https://goop.so"
   },
-  "description": "Goop: a design system for AI coding agents, so every screen your agent builds matches.",
+  "description": "Goop makes design systems for AI coding agents, so every screen your agent builds matches.",
   "plugins": [
     {
       "name": "goop",

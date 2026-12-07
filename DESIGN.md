@@ -249,7 +249,7 @@ agent should paste unchanged rather than rebuild from this file.
 
 ## Overview
 
-Goop makes design skills for AI coding agents, so every screen your agent builds matches. Goop's React + Tailwind code
+Goop makes design systems for AI coding agents, so every screen your agent builds matches. Goop's React + Tailwind code
 comes separately: a free core, also MIT, installs today with no sign-in, and Goop Pro is everything else in one plan
 (https://goop.so/themes, https://goop.so/pricing). This DESIGN.md is the look of the Goop design skill
 (https://github.com/goop-so/skills).

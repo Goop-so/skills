@@ -8,7 +8,7 @@
 
 # Goop
 
-**A design system for your AI coding agent, so screen ten matches screen one.**
+**Your agent's design system.** Goop makes design systems for AI coding agents, so every screen your agent builds matches.
 
 [![MIT licence for the skill](https://img.shields.io/badge/skill-MIT-123fe3?style=flat-square)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Goop-so/skills?style=flat-square&color=123fe3&label=release)](https://github.com/Goop-so/skills/releases/latest)
