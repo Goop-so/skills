@@ -23,7 +23,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Goop",
-    "shortDescription": "Matching UI for your agent",
+    "shortDescription": "Your agent's design system",
     "longDescription": "Goop connects your AI coding agent to Goop's design system, so the screens it builds look finished and stay consistent. After you sign in with your email, your agent can read the Goop look (the design rules and exact light and dark values), see Goop's themes, read any part's page (its import, an example and its props), install parts into a React + Tailwind app after a dry run that lists every file, update installed parts with each change shown first, and plan a page or a whole app: its layout, the theme's recipe and the parts to install. The Goop design skill comes with it and works before you sign in.",
     "developerName": "Goop",
     "category": "Developer Tools",
