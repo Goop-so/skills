@@ -19,4 +19,12 @@ What changed:
 - The unfinished themes note is no longer shipped.
 - The README says what installs really show you, how to add the server alone, and how to update.
 
+The Goop server changed the same day. It is hosted, so nothing to update on your side (reconnect if your app keeps an
+old tool list):
+- Slash commands: `start`, `plan-page` and `add-parts`.
+- In an app that supports forms, a confirm (Install now / Not now) before your account's first Pro install, which ends
+  the 14-day refund.
+- Applying an update after your yes is its own tool, `goop_update_apply`, marked as one that overwrites files.
+- The server names itself with its version, site and icon.
+
 Every change: [CHANGELOG.md](https://github.com/Goop-so/skills/blob/main/CHANGELOG.md).

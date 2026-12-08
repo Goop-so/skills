@@ -21,6 +21,11 @@
 - **Plain words about installs.** The README now says what really happens: the Goop server asks your agent to show you
   the files each install writes and to wait for your yes before a Pro install, an overwrite or parts you did not ask
   for. It also shows how to add the server alone, and how to update.
+- **The Goop server, updated the same day** (it is hosted, so it needs no update on your side; reconnect if your app
+  keeps an old tool list): slash commands `start`, `plan-page` and `add-parts`; in an app that supports forms, a
+  confirm (Install now / Not now) before your account's first Pro install, which ends the 14-day refund; a separate
+  `goop_update_apply` tool, marked as one that overwrites files, for applying an update after you said yes; and the
+  server now names itself with its version, site and icon.
 
 ## 0.2.0
 
