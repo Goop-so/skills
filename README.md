@@ -22,10 +22,10 @@ The Goop plugin connects your agent to Goop: a finished look, React + Tailwind c
 It adds two things:
 
 - **The Goop server** (`https://mcp.goop.so/mcp`). Your agent reads the Goop look and Goop's themes, reads any part's
-  page, installs parts into your app after a dry run that lists every file, updates them with each change shown first,
-  and plans a page or a whole app. You sign in with your email the first time a Goop tool is used.
+  page, installs parts into your app and updates them, and plans a page or a whole app. You sign in with your email the
+  first time a Goop tool is used.
 - **The Goop design skill**, MIT-licensed: the look as rules and plain CSS, so even a single HTML page comes back in it,
-  before you sign in too.
+  before you sign in too. New apps and screens get the look; in an app that already has its own style, it asks first.
 
 ```
 /plugin install goop --marketplace goop-so/skills
@@ -138,6 +138,18 @@ Grok Build and the other agents the skills CLI supports. For Goop's parts and pa
 
 </details>
 
+## How to update
+
+- **Claude Code:** `claude plugin marketplace update goop`, then `claude plugin update goop@goop`, then `/reload-plugins`
+  (or in a session: `/plugin marketplace update goop`, then Installed → Update now). To update on its own, switch on
+  auto-update for this marketplace under `/plugin` → Marketplaces.
+- **Codex:** `codex plugin marketplace upgrade goop`.
+- **Grok Build (formerly Cursor)**, as a local plugin: pull this repository again.
+- **Gemini CLI:** `gemini extensions update goop`.
+- **A skill copied by hand or with `npx skills add`:** add it again.
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
 ## Try it
 
 | | Prompt |
@@ -162,13 +174,15 @@ Grok Build and the other agents the skills CLI supports. For Goop's parts and pa
 
 Two variants of the same skill ship here, written from one source (`tools/SKILL.src.md`, built by
 `python3 tools/build.py`): `skills/goop-design/` is provider-neutral (Grok Build and Codex), and `plugins/goop/` adds one
-section for Claude's artifacts (Claude Code).
+line for Claude's artifacts (Claude Code).
 
 ## What it runs, sends and fetches
 
 - **The server:** once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan
   and counts the day's installs; it never sees your app's files. Install commands fetch the parts from
-  `registry.goop.so`, each command shown to you before it runs. Privacy: [goop.so/privacy](https://goop.so/privacy).
+  `registry.goop.so`. The Goop server asks your agent to show you the files each install writes and to wait for your
+  yes before a Pro install, an overwrite or parts you did not ask for; your tool's own permission settings may ask as
+  well. Privacy: [goop.so/privacy](https://goop.so/privacy).
 - **The skill:** instructions and stylesheets only. In a project it has your agent self-host Inter or use the system
   font, because a court has held that loading Google Fonts without the visitor's consent breaches the GDPR. Only where a
   platform allows no other font host (a Claude artifact) do pages load Inter from Google Fonts. Pages may also load one
@@ -191,6 +205,29 @@ For the server, yes: a Goop account, made the first time you sign in with your e
 The skill (MIT), and on a free Goop account the look, the themes and each theme's free parts (its tokens, primitive and
 form parts, app frame and page body). Page plans and the other parts need a paid Goop plan; those tools say so when
 asked. Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-readme).
+
+</details>
+
+<details>
+<summary><b>Will Goop restyle the app I already have?</b></summary>
+<br>
+
+Goop asks before restyling an app that already has its own style; new apps and screens get the look. Say no and your
+agent keeps your app's own style for the rest of the conversation.
+
+</details>
+
+<details>
+<summary><b>Can I add only the server, not the skill?</b></summary>
+<br>
+
+Yes. In Claude Code:
+
+```bash
+claude mcp add --transport http goop https://mcp.goop.so/mcp
+```
+
+If the plugin is installed, turn it off with `claude plugin disable goop@goop`, so Goop is not connected twice.
 
 </details>
 

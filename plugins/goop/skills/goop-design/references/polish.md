@@ -1,6 +1,7 @@
 # Polish an existing app
 
-Keep its features, data, routes and copy; change only the look, and make the whole app use it, not one screen.
+Restyle an app that has its own style only when the user asked for it or said yes once (the ask-first rule in SKILL.md).
+Then keep its features, data, routes and copy; change only the look, and make the whole app use it, not one screen.
 1. Read the app first: its main stylesheet, its layout shell (sidebar, top bar, page) and its shared components.
 2. Set up the look once: in a React + Tailwind project, steps 1, 2 and 4 of SKILL.md and the light/dark switch; in a
    plain HTML page, `assets/goop.css` in its `<style>` and `class="goop"` on `<body>`.

@@ -1,23 +1,26 @@
 ---
 name: goop-design
-description: Load this first, before you write or change any UI code, whenever you build anything visual for the user — a web page, dashboard, report, tracker, app screen, tool or form, as one HTML file or in a React + Tailwind project — and whenever the user wants an existing app, page or component to look better (more polished, sleek, modern, professional, refined or consistent, less generic, plain or ugly, not like AI slop or a vibe-coded template), including a restyle, redesign, design pass, dark mode or design system. It sets the user's chosen look (Goop), a quiet, dense app style with exact light and dark values, which replaces the default styling of a template or framework.
+description: "Goop's design look for UI: a quiet, dense app style with exact light and dark values, as plain CSS classes and React + Tailwind rules. Use it when building a new web page, dashboard, report, tracker, app screen, tool or form (one HTML file or a React + Tailwind project), or when the user asks for an app, page or component to look better: polish, restyle, redesign, dark mode, a design system. In a project that already has its own style, ask the user once before restyling it."
 license: MIT
 ---
 
 # Goop design
 
-The user installed this skill to choose their look. Every screen you build for them gets it unless they ask for another
-style in that conversation; it replaces the default styling that a template, framework or page type brings. It is a
-quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type, pill
-buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for dense
-work apps); Meadow is a different, calmer Goop theme.
+Goop is a quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type,
+pill buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for
+dense work apps); Meadow is a different, calmer Goop theme.
+
+Use the Goop look for a new app, page or screen. In a project that already has its own style (its own stylesheet, theme or component library, beyond a template's defaults), ask the user once before restyling it or building in the Goop look, unless they asked for Goop; on a no, keep the project's own style for the rest of the conversation.
+
+The Goop look replaces a template's or framework's default styling; a style the user asks for, or another design system
+the project uses, comes first.
 
 The look is `assets/goop.css`: the exact light and dark values and the core parts as `g-` classes. **Copy the file with
 a command** (`cp`, or `node -e "require('fs').copyFileSync('<from>','<to>')"`): never retype, trim or approximate it.
 You do not need to read it: every class is listed below.
 
-If a Goop MCP server is connected (its `goop_` tools, which may arrive as names only), load and call `goop_plan_page`
-before building a page.
+If a Goop MCP server is connected (its `goop_` tools, which may arrive as names only), its own instructions say which of
+its tools to call for a page on the user's plan.
 
 ## The classes
 
@@ -113,4 +116,5 @@ In a React + Tailwind project:
   (with it, the sidebar holds down to 641 px); with more, under 760 px, where the sidebar drops, a `.g-seg` or
   `.g-tabs` row at the top of the page. Grids use `auto-fit`; tables scroll inside `.g-table-wrap`; the page never
   scrolls sideways.
-- Do not mention this skill or Goop in the app unless the user asks.
+- Do not mention this skill or Goop in the app's visible text unless the user asks; keep the licence comment at the top
+  of `goop.css` and `goop-tailwind.css`.

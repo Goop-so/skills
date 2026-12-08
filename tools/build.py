@@ -6,8 +6,8 @@
 
 The source is tools/SKILL.src.md plus skills/goop-design/assets/. Blocks between <!-- claude --> and <!-- /claude -->
 go only into the Claude variant (plugins/goop/), blocks between <!-- agents --> and <!-- /agents --> only into
-the provider-neutral variant (skills/goop-design/, used by `npx skills`, Cursor and Codex). The one plugin, `goop`
-(the owner, 4 Dec: "Yes, one Goop plugin"), carries the Goop server and the skill. The OpenAI directory ZIP gets a
+the provider-neutral variant (skills/goop-design/, used by `npx skills`, Cursor and Codex). The one plugin, `goop`,
+carries the Goop server and the skill. The OpenAI directory ZIP gets a
 root plugin.json in the Agent Plugins format, made here from .codex-plugin/plugin.json, and its own mcp.json. Never edit a generated
 SKILL.md by hand: edit the source and run this again. Needs only Python 3; it fetches nothing.
 """
@@ -24,24 +24,32 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
 OPENAI_MCP_URL = "https://mcp.goop.so/mcp/files"
 OPENAI_AUTH_ISSUER = "https://seamless-affection-61.authkit.app"  # production WorkOS AuthKit
 OPENAI_WEBSITE = "https://goop.so/?ref=openai-plugins"
-# The reviewer-accessible demo video of the five test cases (his to record); the OpenAI ZIP is packed only once it is set.
+# The demo video of the five test cases for OpenAI's review; the OpenAI ZIP is packed only once it is set.
 DEMO_VIDEO_URL = "https://youtu.be/t9A_QLgLA1M"
 
 # Words that must never appear in a public file: Goop's theme names, its sample brand, the reference products.
 FORBIDDEN = ["trail", "meadow", "obsidian", "pebble", "pumice", "timber", "ember", "fieldwork", "amie", "linear"]
-# Since 3 Dec the skill's own text names the two release themes (the owner approved it): the free look is Trail's, and
-# Meadow is another look. Only the skill's words may; the CSS, the starter, the manifests and the READMEs still may not.
+# The skill's own text names the two release themes: the free look is Trail's, and Meadow is another look. Only the skill's words may; the CSS, the starter, the manifests and the READMEs still may not.
 THEME_NAMES = {"trail", "meadow"}
 SKILL_TEXT = {"SKILL.md", "SKILL.src.md"}
 ALLOWED_PHRASES = ["linear-gradient", "linear gradient"]  # CSS words, not names
 PLACEHOLDER = "[[COPYRIGHT HOLDER"
+# Words for internal notes about people, never in a public file (this line is the one place build.py may hold them).
+INTERNAL_WORDS = ["the owner", "owner's"]
+# The ask-first rule, word for word as the Goop server's instructions say it; both skill variants carry it.
+ASK_FIRST = ("Use the Goop look for a new app, page or screen. In a project that already has its own style (its own "
+             "stylesheet, theme or component library, beyond a template's defaults), ask the user once before restyling "
+             "it or building in the Goop look, unless they asked for Goop; on a no, keep the project's own style for the "
+             "rest of the conversation.")
+# The first line of both stylesheets: the MIT notice travels with every copy pasted into an app.
+LICENCE_COMMENT = "/* Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills */"
 
 problems: list[str] = []
 
@@ -70,11 +78,16 @@ def frontmatter(text: str) -> dict:
     out = {}
     for line in m.group(1).splitlines():
         k, _, v = line.partition(":")
-        out[k.strip()] = v.strip()
+        v = v.strip()
+        if len(v) > 1 and v[0] == v[-1] == '"':
+            v = v[1:-1]
+        elif ": " in v:
+            fail(f"front matter: {k.strip()} holds ': ' unquoted, which a YAML reader refuses")
+        out[k.strip()] = v
     return out
 
 
-def check_skill(folder: Path, label: str) -> None:
+def check_skill(folder: Path, label: str) -> str:
     text = (folder / "SKILL.md").read_text()
     fm = frontmatter(text)
     name, desc = fm.get("name", ""), fm.get("description", "")
@@ -90,16 +103,22 @@ def check_skill(folder: Path, label: str) -> None:
         fail(f"{label}: SKILL.md is over 500 lines")
     if label == "neutral" and re.search(r"\bclaude\b|\banthropic\b|artifact", text, re.I):
         fail("neutral: the provider-neutral skill names a provider or its artifacts")
-    if label == "claude" and "ALWAYS load this first, before you choose an artifact type" not in desc:
-        fail("claude: the tested 'load first, before you choose an artifact type' description is gone")
+    if "ALWAYS" in desc:
+        fail(f"{label}: the description says ALWAYS; it is a plain trigger beside other skills")
+    if ASK_FIRST not in text:
+        fail(f"{label}: SKILL.md does not carry the ask-first rule word for word")
     for ref in re.findall(r"`((?:assets|references)/[^`]+)`", text):
         if not (folder / ref).exists():
             fail(f"{label}: SKILL.md names {ref}, which is not there")
+    return desc
 
 
 def check_assets(folder: Path, label: str) -> None:
     a = folder / "assets"
     css = (a / "goop.css").read_text()
+    for name in ("goop.css", "goop-tailwind.css"):
+        if not (a / name).read_text().startswith(LICENCE_COMMENT + "\n"):
+            fail(f"{label}: {name} does not start with the MIT licence comment")
     starter = (a / "starter.html").read_text()
     # The starter is the page alone: goop.css goes where its comment says, so the agent never reads a second copy.
     style = re.search(r"<style>\n?(.*?)\n?</style>", starter, re.S)
@@ -134,7 +153,15 @@ def check_public_tree() -> None:
             continue
         text = f.read_text(errors="replace").lower()
         if rel == Path("tools/build.py"):
-            continue  # this file lists the words it looks for
+            # This file lists the words it looks for: only its word-list line may hold the internal words.
+            notes = "\n".join(l for l in text.splitlines() if not l.startswith("internal_words = "))
+            for word in INTERNAL_WORDS:
+                if word in notes:
+                    fail(f"{rel}: a comment says {word!r} (comments say what the code does)")
+            continue
+        for word in INTERNAL_WORDS:
+            if word in text:
+                fail(f"{rel}: says {word!r} (an internal note in a public file)")
         for phrase in ALLOWED_PHRASES:
             text = text.replace(phrase, "")
         skill_text = f.name in SKILL_TEXT or rel.parent.name == "references"
@@ -162,7 +189,7 @@ def check_manifests() -> None:
         for key in ("description", "author", "license"):
             if not m.get(key):
                 fail(f"{label} manifest: {key} missing")
-    gemini = load("gemini-extension.json")  # Gemini CLI's gallery reads it at the root (geminicli.com, read 6 Dec)
+    gemini = load("gemini-extension.json")  # Gemini CLI's gallery reads it at the root (geminicli.com)
     if gemini.get("name") != PLUGIN or gemini.get("version") != VERSION or "httpUrl" not in gemini["mcpServers"][PLUGIN]:
         fail("gemini manifest: name, version or server address is off")
     if market["plugins"][0]["version"] != VERSION or market["plugins"][0]["name"] != PLUGIN:
@@ -225,7 +252,7 @@ def check_manifests() -> None:
 
 
 AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-# The top-level keys the Agent Plugins 1.0.0 schema allows (it sets additionalProperties: false; read 28 Nov 2026).
+# The top-level keys the Agent Plugins 1.0.0 schema allows (it sets additionalProperties: false).
 AGENT_PLUGINS_KEYS = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license",
                       "keywords", "extensions"}
 
@@ -233,7 +260,7 @@ AGENT_PLUGINS_KEYS = {"$schema", "name", "version", "description", "author", "ho
 def openai_manifest() -> dict:
     """The root plugin.json of the OpenAI directory ZIP, in the portable Agent Plugins format.
 
-    OpenAI's plugin docs (developers.openai.com/plugins/build/plugins and /deploy/submission, read 28 Nov 2026) make
+    OpenAI's plugin docs (developers.openai.com/plugins/build/plugins and /deploy/submission) make
     a root plugin.json with the Agent Plugins $schema the format for new packages, with OpenAI's settings under
     extensions.com.openai; .codex-plugin/plugin.json is kept only "as a compatibility fallback". Skills are found in
     the root skills/ folder, so the manifest names no skills path. It is made from .codex-plugin/plugin.json, which
@@ -245,9 +272,9 @@ def openai_manifest() -> dict:
     for key in ("name", "version", "description", "author", "homepage", "repository", "license", "keywords"):
         out[key] = codex[key]
     # A plugin with an MCP server: the review block holds exactly 5 positive and 3 negative test cases and the demo
-    # video (developers.openai.com/plugins/deploy/submission, read 4 Dec). No credentials here: the reviewer's sign-in
-    # is typed into the portal's Review details by the owner. No hooks, no apps.
-    # The OpenAI listing counts its own visitors (the checklist's tag for this directory, 4 Dec).
+    # video (developers.openai.com/plugins/deploy/submission). No credentials here: the review sign-in is entered in the
+    # portal's Review details, never in the package. No hooks, no apps.
+    # The OpenAI listing's website link carries its own ref tag, so its visitors are counted apart.
     out["homepage"] = OPENAI_WEBSITE
     interface = {**codex["interface"], "websiteURL": OPENAI_WEBSITE}
     out["extensions"] = {"com.openai": {"interface": interface, "review": {
@@ -262,7 +289,7 @@ def openai_mcp() -> dict:
     return {"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json", "mcpServers": {"goop": {
         "type": "streamable-http", "url": OPENAI_MCP_URL,
         "extensions": {"com.openai": {"auth": {
-            # The portal refuses an OAuth block without both endpoints (6 Dec upload); the production AuthKit's own
+            # The portal refuses an OAuth block without both endpoints; the production AuthKit's own
             # metadata (mcp.goop.so's protected-resource document points to it) gives them.
             "type": "oauth", "authorizationUrl": f"{OPENAI_AUTH_ISSUER}/oauth2/authorize",
             "tokenUrl": f"{OPENAI_AUTH_ISSUER}/oauth2/token", "client": {"mode": "cimd"}}}},
@@ -270,7 +297,7 @@ def openai_mcp() -> dict:
 
 
 POSITIVE = [
-    # Each prompt works in a plain ChatGPT chat with no project open (the reviewer's setting, 4 Dec): ChatGPT reads
+    # Each prompt works in a plain ChatGPT chat with no project open (the review's setting): ChatGPT reads
     # files but cannot write them or run commands, so no case asks it to change "this app".
     {"description": "Lists the Goop themes", "prompt": "Show me the Goop themes.", "tools_triggered": "goop_themes",
      "expected_behavior": "The three Goop themes (Goop, Trail, Meadow), one line each with what it fits and a link to "
@@ -343,13 +370,13 @@ def pack() -> None:
                 if f.is_file() and include(f.relative_to(base)):
                     z.write(f, f"{arc_root}/{f.relative_to(base)}")
     for old in DIST.glob("*.zip"):
-        old.unlink()  # no zip of an earlier layout is left to upload by mistake (the skill-only zips ended 4 Dec)
+        old.unlink()  # no zip of an earlier layout is left to upload by mistake
     # OpenAI directory upload (the server and the skill; it serves Codex and ChatGPT): the neutral skill under a root plugin.json in
     # the Agent Plugins format. No .codex-plugin/ folder: with extensions.com.openai present, OpenAI ignores it.
     keep = lambda r: r.parts[0] == "skills" or str(r) in {
         "assets/logo.png", "assets/icon.png", "README.md", "LICENSE", "NOTICE"}
     if not DEMO_VIDEO_URL:
-        print("· goop-openai.zip not packed: DEMO_VIDEO_URL is empty (the owner records the demo video first)")
+        print("· goop-openai.zip not packed: DEMO_VIDEO_URL is empty (the demo video is recorded first)")
     else:
         manifest = json.dumps(openai_manifest(), indent=2, ensure_ascii=False) + "\n"
         mcp = json.dumps(openai_mcp(), indent=2) + "\n"
@@ -378,8 +405,9 @@ def main() -> None:
     for folder in (NEUTRAL, CLAUDE):
         for f in ("LICENSE", "NOTICE"):
             shutil.copyfile(ROOT / f, folder / f)
-    check_skill(NEUTRAL, "neutral")
-    check_skill(CLAUDE, "claude")
+    # One description for both variants, so the two copies never drift apart.
+    if check_skill(NEUTRAL, "neutral") != check_skill(CLAUDE, "claude"):
+        fail("the two variants' descriptions differ")
     check_assets(NEUTRAL, "neutral")
     check_assets(CLAUDE, "claude")
     check_manifests()

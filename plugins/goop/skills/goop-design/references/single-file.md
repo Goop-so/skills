@@ -7,9 +7,10 @@
 2. Keep the structure: `.g-app` → `.g-sidebar` (only for 2+ sections) → `.g-panel` → `.g-topbar` → `.g-page` →
    `.g-page-header` → grids of `.g-card`, then a `.g-tabbar` for five places or fewer. A single tool or form: one
    `.g-panel` in a `.g-app.solo`, 720 px at most.
-3. Fonts: in a page that is saved and served, self-host Inter or leave it out so the system stack applies. The
-   starter's Google Fonts link is only for a platform that allows no other font host (a court has held that loading
-   Google Fonts without the visitor's consent breaches the GDPR).
+3. Fonts: the starter loads no font, so the system stack in `goop.css` applies. In a page that is saved and served,
+   self-host Inter or leave it to the system stack. Only in a Claude artifact, which allows no other font host, is the
+   Inter link from Google Fonts added (a court has held that loading Google Fonts without the visitor's consent
+   breaches the GDPR).
 4. One HTML file: all CSS in a `<style>` tag; outside stylesheets may not load. Scripts only from cdn.jsdelivr.net,
    unpkg.com or cdnjs.cloudflare.com with an exact version. React: `react@19.1.0` and `react-dom@19.1.0` from
    `https://cdn.jsdelivr.net/npm/...+esm` through an import map, with the same class names (`className="g-card"`).

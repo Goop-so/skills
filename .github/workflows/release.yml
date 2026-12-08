@@ -1,6 +1,6 @@
-# Publishes a GitHub release when a version tag (v0.2.0, …) is pushed, so the release is made by GitHub's own
-# workflow account, not a person's (the owner, 4 Dec: publish as Goop). The build and every check run first; nothing is
-# attached (the OpenAI upload is the owner's, never public).
+# Publishes a GitHub release when a version tag (v0.3.0, …) is pushed, so the release is made by GitHub's own
+# workflow account and published as Goop. The build and every check run first; nothing is attached (the OpenAI
+# upload is not part of a public release).
 name: release
 on:
   push:

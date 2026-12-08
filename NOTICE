@@ -27,9 +27,10 @@ Icons
   SOFTWARE.
 
 Font
-  Pages built with this skill use the Inter typeface: self-hosted in projects, or loaded from Google Fonts only where a
-  platform allows no other font host. The font files are not part of this repository. Inter is licensed under the SIL
-  Open Font License 1.1, Copyright (c) 2016 The Inter Project Authors, https://rsms.me/inter/.
+  Pages built with this skill use the Inter typeface where it is loaded (self-hosted in projects, or from Google Fonts
+  only where a platform allows no other font host) and the system font otherwise. The font files are not part of this
+  repository. Inter is licensed under the SIL Open Font License 1.1, Copyright (c) 2016 The Inter Project Authors,
+  https://rsms.me/inter/.
 
 Everything else in this repository (the stylesheets, the starter page, the skill text, DESIGN.md and the Goop mark)
 is Goop's own work, under the MIT License in LICENSE. The Goop name and mark identify Goop; the MIT licence covers the

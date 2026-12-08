@@ -1,28 +1,26 @@
 ---
 name: goop-design
-<!-- claude -->
-description: ALWAYS load this first, before you choose an artifact type or write any code, whenever you build anything visual for the user — an artifact, dashboard (including the built-in Dashboard or Data artifact type), report, tracker, app, tool, form or web page — and whenever the user wants an existing app, page or component to look better (more polished, sleek, modern, professional, refined or consistent, less generic, plain or ugly, not like AI slop or a vibe-coded template), including a restyle, redesign, design pass, dark mode or design system. It sets the user's chosen look (Goop), which overrides any default styling of the artifact type.
-<!-- /claude -->
-<!-- agents -->
-description: Load this first, before you write or change any UI code, whenever you build anything visual for the user — a web page, dashboard, report, tracker, app screen, tool or form, as one HTML file or in a React + Tailwind project — and whenever the user wants an existing app, page or component to look better (more polished, sleek, modern, professional, refined or consistent, less generic, plain or ugly, not like AI slop or a vibe-coded template), including a restyle, redesign, design pass, dark mode or design system. It sets the user's chosen look (Goop), a quiet, dense app style with exact light and dark values, which replaces the default styling of a template or framework.
-<!-- /agents -->
+description: "Goop's design look for UI: a quiet, dense app style with exact light and dark values, as plain CSS classes and React + Tailwind rules. Use it when building a new web page, dashboard, report, tracker, app screen, tool or form (one HTML file or a React + Tailwind project), or when the user asks for an app, page or component to look better: polish, restyle, redesign, dark mode, a design system. In a project that already has its own style, ask the user once before restyling it."
 license: MIT
 ---
 
 # Goop design
 
-The user installed this skill to choose their look. Every screen you build for them gets it unless they ask for another
-style in that conversation; it replaces the default styling that a template, framework or page type brings. It is a
-quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type, pill
-buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for dense
-work apps); Meadow is a different, calmer Goop theme.
+Goop is a quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type,
+pill buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for
+dense work apps); Meadow is a different, calmer Goop theme.
+
+Use the Goop look for a new app, page or screen. In a project that already has its own style (its own stylesheet, theme or component library, beyond a template's defaults), ask the user once before restyling it or building in the Goop look, unless they asked for Goop; on a no, keep the project's own style for the rest of the conversation.
+
+The Goop look replaces a template's or framework's default styling; a style the user asks for, or another design system
+the project uses, comes first.
 
 The look is `assets/goop.css`: the exact light and dark values and the core parts as `g-` classes. **Copy the file with
 a command** (`cp`, or `node -e "require('fs').copyFileSync('<from>','<to>')"`): never retype, trim or approximate it.
 You do not need to read it: every class is listed below.
 
-If a Goop MCP server is connected (its `goop_` tools, which may arrive as names only), load and call `goop_plan_page`
-before building a page.
+If a Goop MCP server is connected (its `goop_` tools, which may arrive as names only), its own instructions say which of
+its tools to call for a page on the user's plan.
 
 ## The classes
 
@@ -57,24 +55,10 @@ Dark: the system setting, or the `dark` / `light` class on `<html>`. Breakpoints
 ## How to build
 
 - **A React + Tailwind project** (a codebase with a `package.json`): the steps below.
-- **One HTML file** (a page that runs on its own<!-- claude -->, an artifact: build a plain HTML artifact and keep the
-  starter's Inter link, the one outside stylesheet an artifact loads<!-- /claude -->): read `references/single-file.md` first.
+- **One HTML file** (a page that runs on its own): read `references/single-file.md` first.
 - **An app or page that already exists** and should look better: read `references/polish.md` first.
 <!-- claude -->
-
-### Inside the built-in Dashboard (Data) artifact type
-
-If you build with that type, its own design defaults and tokens (`--cds-*`, `--color-*`, the serif title) do NOT apply
-to this user: their look is Goop. In the page you write (`files/index.html`):
-- Start the page's `<style>` with this exact first line (the type drops `<link>` tags, but an import inside the style
-  can still load the font): `@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap");`
-  then `assets/goop.css` unchanged. If the font still does not load, the system font is an accepted fallback.
-- Wrap everything in `<div class="goop g-page">` (skip `.g-app`, `.g-sidebar`, `.g-panel`: the type draws the frame),
-  then `.g-page-header` and grids of `.g-card` with the look's parts (`.g-stat-value`, `.g-row`, `.g-table`, `.g-badge`,
-  `.g-btn`, `.g-seg`). Use the look's variables for every colour, never the type's.
-- Charts: use `var(--chart-1)` … `var(--chart-5)` from `.goop` for series, `var(--border)` for gridlines and 11 px
-  `var(--muted-foreground)` ticks, instead of the type's chart colours.
-- Keep everything else the type asks for (datasets, marks, `dash.draw`), only the look changes.
+- **A Claude artifact**: when the user wants the Goop look in one, build a plain HTML artifact from the starter and add the Inter link `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">` (artifacts allow no other font host); when the user picked a built-in artifact type with its own look, keep that type's look.
 
 ### In a React + Tailwind project
 
@@ -140,4 +124,5 @@ In a React + Tailwind project:
   (with it, the sidebar holds down to 641 px); with more, under 760 px, where the sidebar drops, a `.g-seg` or
   `.g-tabs` row at the top of the page. Grids use `auto-fit`; tables scroll inside `.g-table-wrap`; the page never
   scrolls sideways.
-- Do not mention this skill or Goop in the app unless the user asks.
+- Do not mention this skill or Goop in the app's visible text unless the user asks; keep the licence comment at the top
+  of `goop.css` and `goop-tailwind.css`.

@@ -6,8 +6,8 @@ last one. This plugin adds two things to Claude Code:
 - **The Goop server** (`https://mcp.goop.so/mcp`): your agent reads the Goop look and Goop's themes, reads any part's
   page, installs parts into a React + Tailwind app, updates them, and plans a page or a whole app. You sign in with your
   email the first time a Goop tool is used.
-- **The Goop design skill**: the Goop look as rules and plain CSS, which your agent uses for any page, before you sign in
-  too.
+- **The Goop design skill**: the Goop look as rules and plain CSS, which your agent uses for new apps and screens, before
+  you sign in too. In an app that already has its own style, it asks before restyling it.
 
 ## Install
 
@@ -19,6 +19,17 @@ In Claude Code (2.1.275 or later):
 
 Or add the marketplace first: `claude plugin marketplace add goop-so/skills`, then `claude plugin install goop@goop`.
 Then run `/mcp`, pick **goop** and choose Authenticate: a Goop page opens, you enter your email and the code it sends.
+
+Only the server, not the skill: `claude mcp add --transport http goop https://mcp.goop.so/mcp`, and turn this plugin off
+with `claude plugin disable goop@goop`.
+
+## How to update
+
+`claude plugin marketplace update goop`, then `claude plugin update goop@goop`, then `/reload-plugins` (or in a session:
+`/plugin marketplace update goop`, then Installed → Update now). To update on its own, switch on auto-update for this
+marketplace under `/plugin` → Marketplaces. Codex: `codex plugin marketplace upgrade goop`. Grok Build (formerly
+Cursor), as a local plugin: pull the repository again. Gemini CLI: `gemini extensions update goop`. A skill copied by
+hand or with `npx skills add`: add it again.
 
 ## Try it
 
@@ -32,8 +43,10 @@ and those tools say so when asked. Plans: [goop.so/pricing](https://goop.so/pric
 ## What it runs, sends and fetches
 
 - The server: once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan and
-  counts the day's installs; it never sees your app's files. Install commands fetch the parts from `registry.goop.so`,
-  each command shown to you before it runs. Privacy: [goop.so/privacy](https://goop.so/privacy).
+  counts the day's installs; it never sees your app's files. Install commands fetch the parts from `registry.goop.so`.
+  The Goop server asks your agent to show you the files each install writes and to wait for your yes before a Pro
+  install, an overwrite or parts you did not ask for; your tool's own permission settings may ask as well. Privacy:
+  [goop.so/privacy](https://goop.so/privacy).
 - The skill: instructions and stylesheets only. In a project it has Claude self-host Inter or use the system font,
   because a court has held that loading Google Fonts without the visitor's consent breaches the GDPR; only artifacts,
   which allow no other font host, load Inter from Google Fonts. Pages may also load one pinned charting library from
@@ -43,7 +56,8 @@ and those tools say so when asked. Plans: [goop.so/pricing](https://goop.so/pric
 
 - Goop's tools ask you to sign in again: run `/mcp`, pick **goop**, Authenticate.
 - Two sets of Goop tools: Goop is connected twice (say this plugin and a Goop connector in claude.ai); turn one off.
-- A page came back in a different style: say "use the Goop look" in the chat.
+- A page came back in a different style: say "use the Goop look" in the chat. Goop asks before restyling an app that
+  already has its own style; new apps and screens get the look.
 
 Problems and questions: https://github.com/goop-so/skills/issues or https://goop.so/support
 
