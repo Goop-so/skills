@@ -24,7 +24,7 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").

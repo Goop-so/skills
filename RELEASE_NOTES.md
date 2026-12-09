@@ -1,4 +1,4 @@
-**Goop 0.3.0: Goop asks before restyling an app that already has its own style.**
+**Goop 0.3.1: the words match what the Goop server does, and the slash commands are documented.**
 
 How to update:
 - **Claude Code:** `claude plugin marketplace update goop`, then `claude plugin update goop@goop`, then `/reload-plugins`
@@ -10,21 +10,24 @@ How to update:
 - **A skill copied by hand or with `npx skills add`:** add it again.
 
 What changed:
-- New apps, pages and screens get the Goop look; in a project with its own style, your agent asks you once first.
-- The skill sits beside other skills and Claude's own artifact types: no "load first", and a built-in artifact type you
-  picked keeps its own look. Both copies of the skill share one description.
-- The starter page loads no Google font; only a Claude artifact loads Inter from Google Fonts.
-- `goop.css`, `goop-tailwind.css` and the starter page start with their MIT licence comment.
-- The skill leaves page planning to the Goop server's own instructions, which follow your plan.
-- The unfinished themes note is no longer shipped.
-- The README says what installs really show you, how to add the server alone, and how to update.
+- Your agent waits for your yes before your account's first Goop Pro install, which ends the 14-day refund, not before
+  every Pro install. The confirm form (Install now / Not now) appears in apps that support MCP forms on the newest
+  protocol version; elsewhere your agent asks you in the chat.
+- The READMEs list the slash commands, `start`, `plan-page`, `add-parts`, `status` and `update`, and how to find them in
+  Claude Code (`/goop:start (MCP)` in the `/` menu, or type `/goop` and pick).
+- DESIGN.md carries its MIT licence line.
 
 The Goop server changed the same day. It is hosted, so nothing to update on your side (reconnect if your app keeps an
 old tool list):
-- Slash commands: `start`, `plan-page` and `add-parts`.
-- In an app that supports forms, a confirm (Install now / Not now) before your account's first Pro install, which ends
-  the 14-day refund.
-- Applying an update after your yes is its own tool, `goop_update_apply`, marked as one that overwrites files.
-- The server names itself with its version, site and icon.
+- `goop_status` and a `status` command: whether Goop is connected, your plan, today's installs left and what is next.
+- An `update` command; `add-parts` takes the parts in plain words.
+- `goop_part` with no part named lists the parts, free or Pro.
+- On a free plan, an install of free and Pro parts installs the free ones and names the Pro ones left out.
+- `goop_install` takes a part's bare name when only one part fits it.
+- The once-per-app setup is said once, so repeat installs answer much shorter.
+- Applying an update waits for your yes before your account's first Goop Pro install, as an install does.
+- Files mode (apps with no terminal, such as ChatGPT) leaves out the files your agent says your app already holds,
+  sends the optional stylesheets only on request, can check for updates by each file's fingerprint alone, and waits
+  for your yes before the first Goop Pro install.
 
 Every change: [CHANGELOG.md](https://github.com/Goop-so/skills/blob/main/CHANGELOG.md).

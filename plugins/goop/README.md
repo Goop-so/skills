@@ -40,13 +40,27 @@ hand or with `npx skills add`: add it again.
 On a free Goop account the look, the themes and the free parts work; page plans and most parts need a paid Goop plan,
 and those tools say so when asked. Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-claude).
 
+## Slash commands
+
+The Goop server offers five commands, in the `/` menu as `/goop:start (MCP)` and so on:
+
+- `start`: shows Goop's themes, asks which one to use, and whether to make a new React + Tailwind app or work in yours.
+- `plan-page`: plans the screen you name (a dashboard, a list, settings …); on a free plan, the look and the free parts
+  to build it from.
+- `add-parts`: adds the parts you name in plain words, such as "button and dialog", showing you the files first.
+- `status`: checks the connection: your account, your plan, today's installs left and what comes next.
+- `update`: updates the Goop parts in your app, or the ones you name, overwriting only after your yes.
+
+Typed, they read `/mcp__goop__start`. As this plugin brings the server, its name in the command may carry the plugin's
+name too: type `/goop` or `/mcp__` and pick from the menu.
+
 ## What it runs, sends and fetches
 
 - The server: once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan and
   counts the day's installs; it never sees your app's files. Install commands fetch the parts from `registry.goop.so`.
-  The Goop server asks your agent to show you the files each install writes and to wait for your yes before a Pro
-  install, an overwrite or parts you did not ask for; your tool's own permission settings may ask as well. Privacy:
-  [goop.so/privacy](https://goop.so/privacy).
+  The Goop server asks your agent to show you the files each install writes and to wait for your yes before your
+  account's first Goop Pro install (it ends the 14-day refund), an overwrite or parts you did not ask for; your tool's
+  own permission settings may ask as well. Privacy: [goop.so/privacy](https://goop.so/privacy).
 - The skill: instructions and stylesheets only. In a project it has Claude self-host Inter or use the system font,
   because a court has held that loading Google Fonts without the visitor's consent breaches the GDPR; only artifacts,
   which allow no other font host, load Inter from Google Fonts. Pages may also load one pinned charting library from

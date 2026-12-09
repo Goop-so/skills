@@ -1,7 +1,7 @@
 {
   "name": "goop",
   "displayName": "Goop",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Goop connects your AI coding agent to Goop's design system: a finished look, React + Tailwind components it installs, and page plans, so every screen it builds matches. It adds the Goop server (sign in with your email) and the Goop design skill.",
   "author": {
     "name": "Goop",
