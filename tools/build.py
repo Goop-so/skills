@@ -24,7 +24,7 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
@@ -39,7 +39,9 @@ FORBIDDEN = ["trail", "meadow", "obsidian", "pebble", "pumice", "timber", "ember
 # The skill's own text names the two release themes: the free look is Trail's, and Meadow is another look. Only the skill's words may; the CSS, the starter, the manifests and the READMEs still may not.
 THEME_NAMES = {"trail", "meadow"}
 SKILL_TEXT = {"SKILL.md", "SKILL.src.md"}
-ALLOWED_PHRASES = ["linear-gradient", "linear gradient"]  # CSS words, not names
+# CSS words, not names; and the try-it prompt word for word as goop.so's connect page gives it (the READMEs and Codex's
+# default prompts say what the site says).
+ALLOWED_PHRASES = ["linear-gradient", "linear gradient", "trail's button and dialog"]
 PLACEHOLDER = "[[COPYRIGHT HOLDER"
 # Words for internal notes about people, never in a public file (this line is the one place build.py may hold them).
 INTERNAL_WORDS = ["the owner", "owner's"]

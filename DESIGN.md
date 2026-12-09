@@ -241,6 +241,7 @@ components:
     textColor: "{colors.foreground}"
     rounded: "{rounded.card}"
 ---
+<!-- Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills -->
 
 # Goop
 

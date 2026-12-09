@@ -14,7 +14,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Goop-so/skills?style=flat-square&color=123fe3&label=release)](https://github.com/Goop-so/skills/releases/latest)
 [![Works in Claude Code, Grok Build (formerly Cursor) and Codex](https://img.shields.io/badge/works%20in-Claude%20Code%20%C2%B7%20Grok%20Build%20%C2%B7%20Codex-5e5e60?style=flat-square)](#install)
 
-[Install](#install) · [Try it](#try-it) · [What is inside](#what-is-inside) · [FAQ](#faq) · [goop.so](https://goop.so/?ref=plugin-readme)
+[Install](#install) · [Try it](#try-it) · [Slash commands](#slash-commands) · [What is inside](#what-is-inside) · [FAQ](#faq) · [goop.so](https://goop.so/?ref=plugin-readme)
 
 </div>
 
@@ -155,9 +155,27 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 | | Prompt |
 |---|---|
 | 1 | "Show me the Goop themes." |
-| 2 | "Add Goop's button and dialog to this app." |
+| 2 | "Add Trail's button and dialog to this app." |
 | 3 | "Plan an invoices list page with a table and filters, then build it." |
 | 4 | "Make me a dashboard to track my freelance work: hours this week, unpaid invoices and upcoming deadlines." |
+
+In prompt 2, name the theme you want; any of Goop's themes works the same way.
+
+## Slash commands
+
+The Goop server offers five commands:
+
+| Command | What it does |
+|---|---|
+| `start` | Shows Goop's themes, asks which one to use, and asks whether to make a new React + Tailwind app or work in your own. |
+| `plan-page` | Plans the screen you name (a dashboard, a list, settings …): a page plan with Goop Pro; on a free plan, the look and the free parts to build it from. |
+| `add-parts` | Adds the parts you name in plain words, such as "button and dialog": it finds them, shows you the files the install writes, then installs them. |
+| `status` | Checks the connection: your account, your plan, today's installs left and what comes next. |
+| `update` | Updates the Goop parts in your app, or the ones you name: it shows what would change and overwrites only after your yes. |
+
+In Claude Code they are in the `/` menu as `/goop:start (MCP)`, `/goop:plan-page (MCP)` and so on, and can be typed as
+`/mcp__goop__start`. When Goop comes through the plugin, the server's name in the command may carry the plugin's name
+too, so type `/goop` or `/mcp__` and pick from the menu. Other apps show the commands in their own way.
 
 ## What is inside
 
@@ -181,8 +199,8 @@ line for Claude's artifacts (Claude Code).
 - **The server:** once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan
   and counts the day's installs; it never sees your app's files. Install commands fetch the parts from
   `registry.goop.so`. The Goop server asks your agent to show you the files each install writes and to wait for your
-  yes before a Pro install, an overwrite or parts you did not ask for; your tool's own permission settings may ask as
-  well. Privacy: [goop.so/privacy](https://goop.so/privacy).
+  yes before your account's first Goop Pro install (it ends the 14-day refund), an overwrite or parts you did not ask
+  for; your tool's own permission settings may ask as well. Privacy: [goop.so/privacy](https://goop.so/privacy).
 - **The skill:** instructions and stylesheets only. In a project it has your agent self-host Inter or use the system
   font, because a court has held that loading Google Fonts without the visitor's consent breaches the GDPR. Only where a
   platform allows no other font host (a Claude artifact) do pages load Inter from Google Fonts. Pages may also load one
