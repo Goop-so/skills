@@ -32,7 +32,7 @@
     "privacyPolicyURL": "https://goop.so/privacy",
     "defaultPrompt": [
       "Show me the Goop themes.",
-      "Add Trail's button and dialog to this app.",
+      "Add Goop's button and dialog to this app.",
       "Plan an invoices list page with a table and filters, then build it."
     ],
     "brandColor": "#00ABFF",

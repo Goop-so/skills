@@ -34,7 +34,7 @@ hand or with `npx skills add`: add it again.
 ## Try it
 
 1. "Show me the Goop themes."
-2. "Add Trail's button and dialog to this app." (Name the theme you want; any of Goop's themes works the same way.)
+2. "Add Goop's button and dialog to this app."
 3. "Plan an invoices list page with a table and filters, then build it."
 
 On a free Goop account the look, the themes and the free parts work; page plans and most parts need a paid Goop plan,

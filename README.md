@@ -155,11 +155,9 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 | | Prompt |
 |---|---|
 | 1 | "Show me the Goop themes." |
-| 2 | "Add Trail's button and dialog to this app." |
+| 2 | "Add Goop's button and dialog to this app." |
 | 3 | "Plan an invoices list page with a table and filters, then build it." |
 | 4 | "Make me a dashboard to track my freelance work: hours this week, unpaid invoices and upcoming deadlines." |
-
-In prompt 2, name the theme you want; any of Goop's themes works the same way.
 
 ## Slash commands
 

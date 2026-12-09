@@ -7,7 +7,6 @@
   in apps that support MCP forms on the newest protocol version; elsewhere your agent asks you in the chat.
 - **The slash commands are in the READMEs:** `start`, `plan-page`, `add-parts`, `status` and `update`, what each does,
   and how to find them in Claude Code.
-- **The same try-it prompt as goop.so:** "Add Trail's button and dialog to this app."
 - **DESIGN.md carries its MIT licence line**, as the stylesheets and the starter page do.
 - **The Goop server, updated the same day** (it is hosted, so it needs no update on your side; reconnect if your app
   keeps an old tool list):

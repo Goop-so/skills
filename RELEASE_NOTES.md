@@ -15,7 +15,6 @@ What changed:
   protocol version; elsewhere your agent asks you in the chat.
 - The READMEs list the slash commands, `start`, `plan-page`, `add-parts`, `status` and `update`, and how to find them in
   Claude Code (`/goop:start (MCP)` in the `/` menu, or type `/goop` and pick).
-- The try-it prompt is goop.so's: "Add Trail's button and dialog to this app."
 - DESIGN.md carries its MIT licence line.
 
 The Goop server changed the same day. It is hosted, so nothing to update on your side (reconnect if your app keeps an
