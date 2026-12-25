@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **The README and DESIGN.md say what Goop is today:** a library of websites and apps as code, with single components
+  and website sections free and whole designs and website pages on Goop Pro.
+
 ## 0.3.1
 
 - **The words match what the Goop server does.** Your agent waits for your yes before your account's first Goop Pro

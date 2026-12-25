@@ -8,7 +8,7 @@
 
 # Goop
 
-**Your agent's design system.** Goop makes design systems for AI coding agents, so every screen your agent builds matches.
+Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt as working code that Claude Code and other AI tools build from. Take a component, a section or a whole page, and your AI builds yours from its code. Single components and sections are free; whole website pages and designs come with Goop Pro. The code is React and Tailwind CSS.
 
 [![MIT licence for the skill](https://img.shields.io/badge/skill-MIT-123fe3?style=flat-square)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Goop-so/skills?style=flat-square&color=123fe3&label=release)](https://github.com/Goop-so/skills/releases/latest)
@@ -18,12 +18,13 @@
 
 </div>
 
-The Goop plugin connects your agent to Goop: a finished look, React + Tailwind components it installs, and page plans.
-It adds two things:
+The Goop plugin connects your agent to that library. It adds two things:
 
-- **The Goop server** (`https://mcp.goop.so/mcp`). Your agent reads the Goop look and Goop's themes, reads any part's
-  page, installs parts into your app and updates them, and plans a page or a whole app. You sign in with your email the
-  first time a Goop tool is used.
+- **The Goop server** (`https://mcp.goop.so/mcp`). Your agent looks up Goop's designs, reads any part's page and
+  installs parts into your app; with Goop Pro it also installs whole designs, updates them and plans a page or a whole
+  app. You sign in with your email the first time a Goop tool is used. The sections and pages of the
+  [website library](https://goop.so/sites?ref=plugin-readme) come through the same server;
+  [the whole library](https://goop.so/library?ref=plugin-readme) has the apps too.
 - **The Goop design skill**, MIT-licensed: the look as rules and plain CSS, so even a single HTML page comes back in it,
   before you sign in too. New apps and screens get the look; in an app that already has its own style, it asks first.
 
@@ -35,8 +36,8 @@ That is Claude Code. Grok Build (formerly Cursor) and Codex are under [Install](
 
 ## Without Goop, and with it
 
-Left: the usage-analytics dashboard Claude Sonnet 5.5 built on its own. Right: Goop's usage-analytics showcase app,
-built from Goop's parts, one of the apps you can start from with Goop.
+Left: the usage-analytics dashboard Claude Sonnet 5.5 built on its own. Right: a usage-analytics dashboard built
+from Goop's parts.
 
 <table>
   <tr>
@@ -49,7 +50,7 @@ built from Goop's parts, one of the apps you can start from with Goop.
   </tr>
   <tr>
     <td>Sonnet's own look, a tidy dashboard of its own making.</td>
-    <td>Goop's usage-analytics showcase app: Goop's app frame, date range, cards and charts.</td>
+    <td>Built from Goop's parts: its app frame, date range, cards and charts.</td>
   </tr>
 </table>
 
@@ -58,9 +59,9 @@ built from Goop's parts, one of the apps you can start from with Goop.
 | | |
 |---|---|
 | **What it is** | The Goop server and the Goop design skill in one plugin. |
-| **Who it is for** | People who build apps, dashboards and tools with an AI coding agent and want every screen to look like one product. |
+| **Who it is for** | People who build websites, apps and tools with an AI coding agent and want every screen to look like one product. |
 | **Works with** | Claude Code, Grok Build (formerly Cursor) and Codex. In the Claude app and ChatGPT, add Goop as a connector: [goop.so/docs/connect](https://goop.so/docs/connect?ref=plugin-readme). |
-| **Account** | A Goop account, made the first time you sign in. On a free account the look, the themes and the free parts work; page plans and most parts need a paid plan ([goop.so/pricing](https://goop.so/pricing?ref=plugin-readme)). |
+| **Account** | A Goop account, made the first time you sign in. On a free account your agent installs any single component or website section, a few a day; whole designs, whole website pages, effects, page plans and updates come with Goop Pro ([goop.so/pricing](https://goop.so/pricing?ref=plugin-readme)). |
 | **Licence** | The skill: MIT. Goop's parts: Goop's terms ([goop.so/terms](https://goop.so/terms)). |
 | **Made by** | Goop ([goop.so](https://goop.so/?ref=plugin-readme)), independent and not affiliated with Anthropic, Anysphere or OpenAI. |
 
@@ -154,7 +155,7 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 | | Prompt |
 |---|---|
-| 1 | "Show me the Goop themes." |
+| 1 | "Show me the Goop design systems." |
 | 2 | "Add Goop's button and dialog to this app." |
 | 3 | "Plan an invoices list page with a table and filters, then build it." |
 | 4 | "Make me a dashboard to track my freelance work: hours this week, unpaid invoices and upcoming deadlines." |
@@ -165,11 +166,11 @@ The Goop server offers five commands:
 
 | Command | What it does |
 |---|---|
-| `start` | Shows Goop's themes, asks which one to use, and asks whether to make a new React + Tailwind app or work in your own. |
-| `plan-page` | Plans the screen you name (a dashboard, a list, settings …): a page plan with Goop Pro; on a free plan, the look and the free parts to build it from. |
+| `start` | Shows Goop's design systems, asks which one to use, and asks whether to make a new React + Tailwind app or work in your own. |
+| `plan-page` | Plans the screen you name (a dashboard, a list, settings …): a page plan with Goop Pro; on a free plan, the look and single parts to build it from. |
 | `add-parts` | Adds the parts you name in plain words, such as "button and dialog": it finds them, shows you the files the install writes, then installs them. |
 | `status` | Checks the connection: your account, your plan, today's installs left and what comes next. |
-| `update` | Updates the Goop parts in your app, or the ones you name: it shows what would change and overwrites only after your yes. |
+| `update` | With Goop Pro, updates the Goop parts in your app, or the ones you name: it shows what would change and overwrites only after your yes. |
 
 In Claude Code they are in the `/` menu as `/goop:start (MCP)`, `/goop:plan-page (MCP)` and so on, and can be typed as
 `/mcp__goop__start`. When Goop comes through the plugin, the server's name in the command may carry the plugin's name
@@ -218,9 +219,9 @@ For the server, yes: a Goop account, made the first time you sign in with your e
 <summary><b>What is free?</b></summary>
 <br>
 
-The skill (MIT), and on a free Goop account the look, the themes and each theme's free parts (its tokens, primitive and
-form parts, app frame and page body). Page plans and the other parts need a paid Goop plan; those tools say so when
-asked. Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-readme).
+The skill (MIT), and on a free Goop account any single component or website section, a few a day. Goop Pro is the rest:
+a whole design in one go, whole website pages, every effect, page plans and updates; those tools say so when asked.
+Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-readme).
 
 </details>
 

@@ -250,10 +250,10 @@ agent should paste unchanged rather than rebuild from this file.
 
 ## Overview
 
-Goop makes design systems for AI coding agents, so every screen your agent builds matches. Goop's React + Tailwind code
-comes separately: a free core, also MIT, installs today with no sign-in, and Goop Pro is everything else in one plan
-(https://goop.so/themes, https://goop.so/pricing). This DESIGN.md is the look of the Goop design skill
-(https://github.com/goop-so/skills).
+Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt as working code that Claude Code and
+other AI tools build from. That code comes separately: single components and sections are free, and whole website pages
+and designs come with Goop Pro (https://goop.so/systems, https://goop.so/pricing). This DESIGN.md is the look of the
+Goop design skill (https://github.com/goop-so/skills).
 
 A quiet, dense app style for dashboards, trackers, tools, settings and admin screens. The screen is a light-grey
 frame with the navigation on it and one rounded panel holding the page. Inside the panel, white cards with hairline
