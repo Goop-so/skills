@@ -1,3 +1,8 @@
+# goop.css
+
+The Goop look's stylesheet: the code block below is `goop.css`, whole.
+
+```css
 /* Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills */
 /* Goop look — the look's tokens and core parts as plain CSS classes, light and dark.
    Paste this whole file, unchanged, into the page's <style>, and put everything inside an element with class="goop"
@@ -263,3 +268,4 @@
 .g-legend span { display: inline-flex; align-items: center; gap: 6px; }
 
 @media (prefers-reduced-motion: reduce) { .goop *, .goop *::before, .goop *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+```

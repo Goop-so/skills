@@ -1,9 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
 
 - **The README and DESIGN.md say what Goop is today:** a library of websites and apps as code, with single components
   and website sections free and whole designs and website pages on Goop Pro.
+- **The Claude plugin carries the look's stylesheets and its starter page inside Markdown files,** each with one code block
+  that holds the file whole, because Claude's directory takes no other kind of file from a community plugin. What Claude
+  writes into your project is the same as before. The skill for other agents (`skills/goop-design/`) keeps the plain files.
+- **The Claude plugin's README says what Goop is today,** with today's commands.
 
 ## 0.3.1
 

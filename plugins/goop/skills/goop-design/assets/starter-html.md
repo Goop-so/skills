@@ -1,3 +1,8 @@
+# starter.html
+
+A worked page in the Goop look: the code block below is the page, whole.
+
+```html
 <!doctype html>
 <!-- Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills -->
 <html lang="en">
@@ -6,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio money</title>
 <style>
-/* Put assets/goop.css here, whole and unchanged: copy it with a command where you can; never trim or approximate it. */
+/* Put the code block of assets/goop-css.md here, whole and unchanged: copy it with a command where you can; never trim or approximate it. */
 html, body { margin: 0; }
 </style>
 </head>
@@ -150,3 +155,4 @@ html, body { margin: 0; }
 </script>
 </body>
 </html>
+```

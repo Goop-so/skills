@@ -1,3 +1,8 @@
+# goop-tailwind.css
+
+The look's names for Tailwind v4: the code block below is `goop-tailwind.css`, whole.
+
+```css
 /* Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills */
 /* Goop look for Tailwind CSS v4 — gives Tailwind the look's own names, so utilities and the g- classes share one set
    of values. Import it after Tailwind and goop.css:
@@ -65,3 +70,4 @@
 
   --ease-enter: var(--ease-enter);
 }
+```

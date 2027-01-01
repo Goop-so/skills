@@ -4,7 +4,7 @@ Restyle an app that has its own style only when the user asked for it or said ye
 Then keep its features, data, routes and copy; change only the look, and make the whole app use it, not one screen.
 1. Read the app first: its main stylesheet, its layout shell (sidebar, top bar, page) and its shared components.
 2. Set up the look once: in a React + Tailwind project, steps 1, 2 and 4 of SKILL.md and the light/dark switch; in a
-   plain HTML page, `assets/goop.css` in its `<style>` and `class="goop"` on `<body>`.
+   plain HTML page, the code block of `assets/goop-css.md` in its `<style>` and `class="goop"` on `<body>`.
 3. Restyle the shared components first, so every screen follows: a button becomes `g-btn`, a card `g-card`, a list row
    `g-row`, a table `g-table` in a `g-table-wrap`, a field `g-input` with a `g-label`, a status `g-badge`, a nav link
    `g-nav-item`.

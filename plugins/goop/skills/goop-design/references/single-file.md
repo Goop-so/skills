@@ -1,8 +1,8 @@
 # A single-file page
 
-1. Start from `assets/starter.html` (a worked page: frame, stats, a chart, rows, the light/dark switch, the phone tab
-   bar). Put `assets/goop.css` into its `<style>` where the comment says, whole and unchanged: copy it with a command
-   where you can; where you cannot, write it out exactly as the file has it. Put everything inside
+1. Start from the page in the code block of `assets/starter-html.md` (a worked page: frame, stats, a chart, rows, the
+   light/dark switch, the phone tab bar). Put the code block of `assets/goop-css.md` into its `<style>` where the comment
+   says, whole and unchanged: move it with a command where you can; where you cannot, write it out exactly as it is. Put everything inside
    `<body class="goop">`, then build the user's page from the classes.
 2. Keep the structure: `.g-app` → `.g-sidebar` (only for 2+ sections) → `.g-panel` → `.g-topbar` → `.g-page` →
    `.g-page-header` → grids of `.g-card`, then a `.g-tabbar` for five places or fewer. A single tool or form: one

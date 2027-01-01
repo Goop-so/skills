@@ -7,17 +7,18 @@ license: MIT
 # Goop design
 
 Goop is a quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type,
-pill buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for
-dense work apps); Meadow is a different, calmer Goop theme.
+pill buttons, one blue accent. This free look is Goop's own, in plain CSS; Goop's React + Tailwind
+systems for apps have looks of their own.
 
 Use the Goop look for a new app, page or screen. In a project that already has its own style (its own stylesheet, theme or component library, beyond a template's defaults), ask the user once before restyling it or building in the Goop look, unless they asked for Goop; on a no, keep the project's own style for the rest of the conversation.
 
 The Goop look replaces a template's or framework's default styling; a style the user asks for, or another design system
 the project uses, comes first.
 
-The look is `assets/goop.css`: the exact light and dark values and the core parts as `g-` classes. **Copy the file with
-a command** (`cp`, or `node -e "require('fs').copyFileSync('<from>','<to>')"`): never retype, trim or approximate it.
-You do not need to read it: every class is listed below.
+The look is one stylesheet, `goop.css`: the exact light and dark values and the core parts as `g-` classes. It is the one
+code block of `assets/goop-css.md`. **Write that block to a file with a command** that takes the lines between its two
+code fences, whole and unchanged: never retype, trim or approximate it. You do not need to read it: every class is
+listed below.
 
 If a Goop MCP server is connected (its `goop_` tools, which may arrive as names only), its own instructions say which of
 its tools to call for a page on the user's plan.
@@ -61,8 +62,9 @@ Dark: the system setting, or the `dark` / `light` class on `<html>`. Breakpoints
 
 ### In a React + Tailwind project
 
-1. Copy `assets/goop.css` into the project (for example `src/styles/goop.css`); with Tailwind v4 also copy
-   `assets/goop-tailwind.css` (copy it, no need to read it). Import them once:
+1. Write the code block of `assets/goop-css.md` into the project as `goop.css` (for example in `src/styles/`); with
+   Tailwind v4 also the code block of `assets/goop-tailwind-css.md`, as `goop-tailwind.css` beside it (no need to read
+   either). Import them once:
    `@import "tailwindcss"; @import "./goop.css" layer(components); @import "./goop-tailwind.css";`. Tailwind then
    knows the look's names (`bg-background`, `text-muted-foreground`, `border-border`, `bg-primary`, `rounded-card`,
    `shadow-hairline`), so utilities and the `g-` classes share one set of values.

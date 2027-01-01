@@ -1,13 +1,13 @@
 # Goop
 
-Goop gives your AI coding agent a design system to build with, so every screen it makes looks finished and matches the
-last one. This plugin adds two things to Claude Code:
+Goop is a library of real websites and web apps, rebuilt as working React and Tailwind code, for your AI to build from.
+This plugin adds two things to Claude:
 
-- **The Goop server** (`https://mcp.goop.so/mcp`): your agent reads the Goop look and Goop's themes, reads any part's
-  page, installs parts into a React + Tailwind app, updates them, and plans a page or a whole app. You sign in with your
-  email the first time a Goop tool is used.
-- **The Goop design skill**: the Goop look as rules and plain CSS, which your agent uses for new apps and screens, before
-  you sign in too. In an app that already has its own style, it asks before restyling it.
+- **The Goop server** (`https://mcp.goop.so/mcp`): Claude shows you real designs as pictures, you pick one, and it builds
+  your page from that design's code. It also installs single sections and components into a React + Tailwind app and
+  updates them. You sign in with your email the first time a Goop tool is used.
+- **The Goop design skill**: Goop's own free look for app screens, as rules and plain CSS. Claude uses it for new apps and
+  screens, before you sign in too. In an app that already has its own style, it asks before restyling it.
 
 ## Install
 
@@ -27,28 +27,29 @@ with `claude plugin disable goop@goop`.
 
 `claude plugin marketplace update goop`, then `claude plugin update goop@goop`, then `/reload-plugins` (or in a session:
 `/plugin marketplace update goop`, then Installed → Update now). To update on its own, switch on auto-update for this
-marketplace under `/plugin` → Marketplaces. Codex: `codex plugin marketplace upgrade goop`. Grok Build (formerly
-Cursor), as a local plugin: pull the repository again. Gemini CLI: `gemini extensions update goop`. A skill copied by
-hand or with `npx skills add`: add it again.
+marketplace under `/plugin` → Marketplaces.
 
 ## Try it
 
-1. "Show me the Goop themes."
+1. "Show me hero sections for my uptime app."
 2. "Add Goop's button and dialog to this app."
-3. "Plan an invoices list page with a table and filters, then build it."
+3. "Build a dashboard for my uptime monitor in the Goop look."
 
-On a free Goop account the look, the themes and the free parts work; page plans and most parts need a paid Goop plan,
-and those tools say so when asked. Plans: [goop.so/pricing](https://goop.so/pricing?ref=plugin-claude).
+Looking is free and never counts. A free Goop account builds from single sections and components, within a daily limit.
+Whole pages, whole websites and whole app designs need Goop Pro, and those tools say so when asked. Plans:
+[goop.so/pricing](https://goop.so/pricing?ref=plugin-claude).
+
+Goop is independent and not affiliated with the companies whose designs it rebuilds.
 
 ## Slash commands
 
-The Goop server offers five commands, in the `/` menu as `/goop:start (MCP)` and so on:
+The Goop server offers six commands, in the `/` menu as `/goop:start (MCP)` and so on:
 
-- `start`: shows Goop's themes, asks which one to use, and whether to make a new React + Tailwind app or work in yours.
-- `plan-page`: plans the screen you name (a dashboard, a list, settings …); on a free plan, the look and the free parts
-  to build it from.
+- `start`: shows real websites to pick from, and asks whether to make a new React + Tailwind app or work in yours.
+- `pick-section`: shows one kind of section (a hero, pricing, a footer) from real websites, and waits for your pick.
+- `plan-page`: plans the app screen you name (a dashboard, a list, settings) in the Goop look.
 - `add-parts`: adds the parts you name in plain words, such as "button and dialog", showing you the files first.
-- `status`: checks the connection: your account, your plan, today's installs left and what comes next.
+- `status`: checks the connection: your account, your plan, what is left today and what comes next.
 - `update`: updates the Goop parts in your app, or the ones you name, overwriting only after your yes.
 
 Typed, they read `/mcp__goop__start`. As this plugin brings the server, its name in the command may carry the plugin's
@@ -57,7 +58,7 @@ name too: type `/goop` or `/mcp__` and pick from the menu.
 ## What it runs, sends and fetches
 
 - The server: once you sign in, your agent's Goop requests go to `mcp.goop.so`. Goop keeps your account and its plan and
-  counts the day's installs; it never sees your app's files. Install commands fetch the parts from `registry.goop.so`.
+  counts what you build from each day; it never sees your app's files. Install commands fetch the parts from `registry.goop.so`.
   The Goop server asks your agent to show you the files each install writes and to wait for your yes before your
   account's first Goop Pro install (it ends the 14-day refund), an overwrite or parts you did not ask for; your tool's
   own permission settings may ask as well. Privacy: [goop.so/privacy](https://goop.so/privacy).

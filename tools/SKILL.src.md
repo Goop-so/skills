@@ -7,8 +7,8 @@ license: MIT
 # Goop design
 
 Goop is a quiet, dense app style: a light-grey frame, one rounded panel, white cards with hairline edges, 13 px type,
-pill buttons, one blue accent. This free look is Trail's look in plain CSS (Trail is Goop's React + Tailwind theme for
-dense work apps); Meadow is a different, calmer Goop theme.
+pill buttons, one blue accent. This free look is Goop's own, in plain CSS; Goop's React + Tailwind
+systems for apps have looks of their own.
 
 Use the Goop look for a new app, page or screen. In a project that already has its own style (its own stylesheet, theme or component library, beyond a template's defaults), ask the user once before restyling it or building in the Goop look, unless they asked for Goop; on a no, keep the project's own style for the rest of the conversation.
 

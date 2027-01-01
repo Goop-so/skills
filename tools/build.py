@@ -7,7 +7,8 @@
 The source is tools/SKILL.src.md plus skills/goop-design/assets/. Blocks between <!-- claude --> and <!-- /claude -->
 go only into the Claude variant (plugins/goop/), blocks between <!-- agents --> and <!-- /agents --> only into
 the provider-neutral variant (skills/goop-design/, used by `npx skills`, Cursor and Codex). The one plugin, `goop`,
-carries the Goop server and the skill. The OpenAI directory ZIP gets a
+carries the Goop server and the skill. Claude's directory takes no stylesheet or page file from a community plugin, so
+the Claude variant carries those three files as Markdown, each with one code block that holds the file whole. The OpenAI directory ZIP gets a
 root plugin.json in the Agent Plugins format, made here from .codex-plugin/plugin.json, and its own mcp.json. Never edit a generated
 SKILL.md by hand: edit the source and run this again. Needs only Python 3; it fetches nothing.
 """
@@ -24,7 +25,7 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.3.1"
+VERSION = "0.3.3"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
@@ -50,6 +51,44 @@ ASK_FIRST = ("Use the Goop look for a new app, page or screen. In a project that
              "rest of the conversation.")
 # The first line of both stylesheets: the MIT notice travels with every copy pasted into an app.
 LICENCE_COMMENT = "/* Goop look · MIT License · Copyright (c) 2026 Goop · https://github.com/Goop-so/skills */"
+
+# The files Claude's directory does not take as they are: the Markdown file that carries each in the Claude variant, the
+# code block's language, and the line that says what it is.
+CARRIED = {
+    "goop.css": ("goop-css.md", "css", "The Goop look's stylesheet: the code block below is `goop.css`, whole."),
+    "goop-tailwind.css": ("goop-tailwind-css.md", "css", "The look's names for Tailwind v4: the code block below is "
+                          "`goop-tailwind.css`, whole."),
+    "starter.html": ("starter-html.md", "html", "A worked page in the Goop look: the code block below is the page, whole."),
+}
+# The words that point at those files, as the Claude variant says them; each must be in the text it replaces.
+CARRIED_WORDS = {
+    "SKILL.md": [
+        ("""The look is `assets/goop.css`: the exact light and dark values and the core parts as `g-` classes. **Copy the file with
+a command** (`cp`, or `node -e "require('fs').copyFileSync('<from>','<to>')"`): never retype, trim or approximate it.
+You do not need to read it: every class is listed below.""",
+         """The look is one stylesheet, `goop.css`: the exact light and dark values and the core parts as `g-` classes. It is the one
+code block of `assets/goop-css.md`. **Write that block to a file with a command** that takes the lines between its two
+code fences, whole and unchanged: never retype, trim or approximate it. You do not need to read it: every class is
+listed below."""),
+        ("""1. Copy `assets/goop.css` into the project (for example `src/styles/goop.css`); with Tailwind v4 also copy
+   `assets/goop-tailwind.css` (copy it, no need to read it). Import them once:""",
+         """1. Write the code block of `assets/goop-css.md` into the project as `goop.css` (for example in `src/styles/`); with
+   Tailwind v4 also the code block of `assets/goop-tailwind-css.md`, as `goop-tailwind.css` beside it (no need to read
+   either). Import them once:"""),
+    ],
+    "references/single-file.md": [
+        ("""1. Start from `assets/starter.html` (a worked page: frame, stats, a chart, rows, the light/dark switch, the phone tab
+   bar). Put `assets/goop.css` into its `<style>` where the comment says, whole and unchanged: copy it with a command
+   where you can; where you cannot, write it out exactly as the file has it.""",
+         """1. Start from the page in the code block of `assets/starter-html.md` (a worked page: frame, stats, a chart, rows, the
+   light/dark switch, the phone tab bar). Put the code block of `assets/goop-css.md` into its `<style>` where the comment
+   says, whole and unchanged: move it with a command where you can; where you cannot, write it out exactly as it is."""),
+    ],
+    "references/polish.md": [
+        ("""plain HTML page, `assets/goop.css` in its `<style>`""", """plain HTML page, the code block of `assets/goop-css.md` in its `<style>`"""),
+    ],
+}
+STARTER_COMMENT = ("Put assets/goop.css here", "Put the code block of assets/goop-css.md here")
 
 problems: list[str] = []
 
@@ -85,6 +124,38 @@ def frontmatter(text: str) -> dict:
             fail(f"front matter: {k.strip()} holds ': ' unquoted, which a YAML reader refuses")
         out[k.strip()] = v
     return out
+
+
+def carried_block(name: str) -> str:
+    """The file as its code block holds it."""
+    text = (NEUTRAL / "assets" / name).read_text()
+    return text.replace(*STARTER_COMMENT) if name == "starter.html" else text
+
+
+def carry_files(folder: Path) -> None:
+    """Put the stylesheets and the starter page into Markdown files, and say so where the skill names them."""
+    for name, (md, lang, line) in CARRIED.items():
+        (folder / "assets" / name).unlink()
+        (folder / "assets" / md).write_text(f"# {name}\n\n{line}\n\n```{lang}\n{carried_block(name).rstrip()}\n```\n")
+    for rel, pairs in CARRIED_WORDS.items():
+        text = (folder / rel).read_text()
+        for old, new in pairs:
+            if text.count(old) != 1:
+                fail(f"claude: {rel} no longer holds the words that name a carried file: {old[:50]}…")
+            text = text.replace(old, new)
+        (folder / rel).write_text(text)
+
+
+def check_carried(folder: Path) -> None:
+    for name, (md, lang, _) in CARRIED.items():
+        blocks = re.findall(r"^```(\w+)\n(.*?)^```$", (folder / "assets" / md).read_text(), re.S | re.M)
+        if blocks != [(lang, carried_block(name).rstrip() + "\n")]:
+            fail(f"claude: {md} does not hold {name} whole, in one code block")
+    for f in sorted(CLAUDE_PLUGIN.rglob("*")):
+        if f.is_file() and f.suffix not in {".md", ".json", ".svg", ".png"} and f.name not in {"LICENSE", "NOTICE"}:
+            fail(f"claude: {f.relative_to(ROOT)} is a kind of file Claude's directory does not take")
+        if f.suffix == ".md" and re.search(r"`assets/[a-z-]+\.(?:css|html)`", f.read_text()):
+            fail(f"claude: {f.relative_to(ROOT)} names a stylesheet or page file that is not there")
 
 
 def check_skill(folder: Path, label: str) -> str:
@@ -398,8 +469,9 @@ def main() -> None:
         shutil.rmtree(CLAUDE)
     CLAUDE.mkdir(parents=True)
     shutil.copytree(NEUTRAL / "assets", CLAUDE / "assets")
-    shutil.copytree(NEUTRAL / "references", CLAUDE / "references")  # read on demand; the same words in both variants
+    shutil.copytree(NEUTRAL / "references", CLAUDE / "references")  # read on demand
     (CLAUDE / "SKILL.md").write_text(variant(src, "claude"))
+    carry_files(CLAUDE)
     # Every installed or uploaded copy of the skill folder carries the licences: MIT asks that the notice goes with
     # every copy, and the icon paths are Tabler's (their full MIT text is in NOTICE).
     for folder in (NEUTRAL, CLAUDE):
@@ -409,7 +481,7 @@ def main() -> None:
     if check_skill(NEUTRAL, "neutral") != check_skill(CLAUDE, "claude"):
         fail("the two variants' descriptions differ")
     check_assets(NEUTRAL, "neutral")
-    check_assets(CLAUDE, "claude")
+    check_carried(CLAUDE)
     check_manifests()
     check_openai_manifest(openai_manifest())
     check_public_tree()
