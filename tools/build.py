@@ -25,7 +25,7 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.3.3"
+VERSION = "0.3.4"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
@@ -75,6 +75,12 @@ listed below."""),
          """1. Write the code block of `assets/goop-css.md` into the project as `goop.css` (for example in `src/styles/`); with
    Tailwind v4 also the code block of `assets/goop-tailwind-css.md`, as `goop-tailwind.css` beside it (no need to read
    either). Import them once:"""),
+        ("(a codebase with a `package.json`)", "(a codebase that already uses React)"),
+        ("""A library only as exactly
+  `recharts@2.15.3` (React) or `https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js` (plain HTML),
+  coloured with the same variables""", """A library only as exactly
+  Recharts 2.15.3 (React) or Chart.js 4.4.7, its one-file build from jsDelivr (plain HTML), coloured with the same
+  variables"""),
     ],
     "references/single-file.md": [
         ("""1. Start from `assets/starter.html` (a worked page: frame, stats, a chart, rows, the light/dark switch, the phone tab
@@ -83,11 +89,22 @@ listed below."""),
          """1. Start from the page in the code block of `assets/starter-html.md` (a worked page: frame, stats, a chart, rows, the
    light/dark switch, the phone tab bar). Put the code block of `assets/goop-css.md` into its `<style>` where the comment
    says, whole and unchanged: move it with a command where you can; where you cannot, write it out exactly as it is."""),
+        ("""React: `react@19.1.0` and `react-dom@19.1.0` from
+   `https://cdn.jsdelivr.net/npm/...+esm` through an import map, with the same class names (`className="g-card"`).""",
+         """React: version 19.1.0 of React and of React DOM,
+   jsDelivr's ES modules, through an import map, with the same class names (`className="g-card"`)."""),
     ],
     "references/polish.md": [
         ("""plain HTML page, `assets/goop.css` in its `<style>`""", """plain HTML page, the code block of `assets/goop-css.md` in its `<style>`"""),
     ],
 }
+# Claude's directory refuses a plugin whose text holds commands, package managers, variables or names of settings files
+# (1 January 2027: 0.3.3 came back for it). Its check matches words, so these stay out of every text file of the plugin;
+# how to add and update it stands in the repo's own README.
+REFUSED_WORDS = re.compile(
+    r"\b(?:npm|npx|pnpm|yarn|pip|brew|curl|wget|bash|sudo)\b|\binstall\w*|\bmarketplace\b|\bcredentials?\b|\bhooks?\b|"
+    r"\.mcp\.json|package\.json|settings\.json|CLAUDE\.md|AGENTS\.md|claude (?:plugin|mcp)|(?<!-)--(?:scope|transport|marketplace|allowed)\w*|"
+    r"\$\{|\$[A-Z]|&#\w+;|(?<!/)/(?:mcp|plugin)\b", re.I)
 STARTER_COMMENT = ("Put assets/goop.css here", "Put the code block of assets/goop-css.md here")
 
 problems: list[str] = []
@@ -154,6 +171,9 @@ def check_carried(folder: Path) -> None:
     for f in sorted(CLAUDE_PLUGIN.rglob("*")):
         if f.is_file() and f.suffix not in {".md", ".json", ".svg", ".png"} and f.name not in {"LICENSE", "NOTICE"}:
             fail(f"claude: {f.relative_to(ROOT)} is a kind of file Claude's directory does not take")
+        if f.name not in {".mcp.json", "LICENSE", "NOTICE"} and f.suffix in {".md", ".json"}:
+            for bad in REFUSED_WORDS.findall(f.read_text()):
+                fail(f"claude: {f.relative_to(ROOT)} holds {bad!r}, which the check of Claude's directory refuses")
         if f.suffix == ".md" and re.search(r"`assets/[a-z-]+\.(?:css|html)`", f.read_text()):
             fail(f"claude: {f.relative_to(ROOT)} names a stylesheet or page file that is not there")
 

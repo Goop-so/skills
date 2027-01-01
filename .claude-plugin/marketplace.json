@@ -10,7 +10,7 @@
       "name": "goop",
       "source": "./plugins/goop",
       "description": "Real website and app designs for Claude to build from, as working React and Tailwind code. Adds the Goop server (sign in with your email) and Goop's free design skill.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "category": "design",
       "tags": [
         "design",

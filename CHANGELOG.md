@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4
+
+- **The Claude plugin's own files hold no commands,** because Claude's directory takes none from a plugin: its README says
+  what it adds, sends and fetches, and how to sign in; how to add and update it in Claude Code stays in this repository's
+  README. Nothing changes in what the plugin does.
+- **The starter page draws its chart with plain strings** instead of template strings; the page looks the same.
+
 ## 0.3.3
 
 - **The README and DESIGN.md say what Goop is today:** a library of websites and apps as code, with single components

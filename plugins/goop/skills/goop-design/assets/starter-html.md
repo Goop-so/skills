@@ -112,8 +112,8 @@ html, body { margin: 0; }
     if (!due.length) { const e = document.createElement('li'); e.className = 'g-empty'; e.innerHTML = '<strong>All paid</strong>Nothing else is due this week.'; ul.append(e); }
     due.forEach((bill, i) => {
       const b = document.createElement('button'); b.className = 'g-btn sm'; b.textContent = 'Pay';
-      b.onclick = () => { latest.unshift({ name: bill.name, when: 'Just now', amount: -bill.amount }); due.splice(i, 1); drawDue(); drawLatest(); toast(`Paid ${bill.name}`); };
-      ul.append(row(bill.name, `${bill.when}, ${eur(bill.amount)}`, b));
+      b.onclick = () => { latest.unshift({ name: bill.name, when: 'Just now', amount: -bill.amount }); due.splice(i, 1); drawDue(); drawLatest(); toast('Paid ' + bill.name); };
+      ul.append(row(bill.name, bill.when + ', ' + eur(bill.amount), b));
     });
     document.getElementById('unpaid').textContent = eur(due.reduce((s, b) => s + b.amount, 0));
   }
@@ -132,13 +132,15 @@ html, body { margin: 0; }
   function drawChart() {
     const svg = document.getElementById('chart'); const W = svg.clientWidth, H = 240, L = 44, R = 64, T = 8, B = 24;
     const x = (i) => L + (i * (W - L - R)) / (nov.length - 1), y = (v) => T + (1 - v / 100) * (H - T - B);
-    const line = (d) => d.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
-    let s = `<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart-1)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chart-1)" stop-opacity="0"/></linearGradient></defs>`;
-    [0, 25, 50, 75, 100].forEach((v) => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">€${v ? v + 'k' : 0}</text>`; });
-    nov.forEach((_, i) => { s += `<text class="tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${i + 1}</text>`; });
-    s += `<path d="${line(nov)}L${x(nov.length - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#fill)"/>`;
-    s += `<path class="line s2 dashed" d="${line(oct)}"/><path class="line s1" d="${line(nov)}"/>`;
-    s += `<text class="tick" x="${W - R + 8}" y="${y(nov.at(-1)) + 4}">November</text><text class="tick" x="${W - R + 8}" y="${y(oct.at(-1)) + 4}">October</text>`;
+    const line = (d) => d.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+    const tick = (left, top, words, anchor) => '<text class="tick" x="' + left + '" y="' + top + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + words + '</text>';
+    const path = (kind, d) => '<path class="line ' + kind + '" d="' + d + '"/>';
+    let s = '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart-1)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chart-1)" stop-opacity="0"/></linearGradient></defs>';
+    [0, 25, 50, 75, 100].forEach((v) => { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' + tick(L - 8, y(v) + 4, '€' + (v ? v + 'k' : 0), 'end'); });
+    nov.forEach((_, i) => { s += tick(x(i), H - 6, i + 1, 'middle'); });
+    s += '<path fill="url(#fill)" d="' + line(nov) + 'L' + x(nov.length - 1) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z"/>';
+    s += path('s2 dashed', line(oct)) + path('s1', line(nov));
+    s += tick(W - R + 8, y(nov[nov.length - 1]) + 4, 'November') + tick(W - R + 8, y(oct[oct.length - 1]) + 4, 'October');
     svg.innerHTML = s;
   }
   const places = ['.g-sidebar button', '.g-tabbar button'].map((q) => [...document.querySelectorAll(q)]);

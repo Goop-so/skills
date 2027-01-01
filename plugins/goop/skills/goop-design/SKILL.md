@@ -55,7 +55,7 @@ Dark: the system setting, or the `dark` / `light` class on `<html>`. Breakpoints
 
 ## How to build
 
-- **A React + Tailwind project** (a codebase with a `package.json`): the steps below.
+- **A React + Tailwind project** (a codebase that already uses React): the steps below.
 - **One HTML file** (a page that runs on its own): read `references/single-file.md` first.
 - **An app or page that already exists** and should look better: read `references/polish.md` first.
 - **A Claude artifact**: when the user wants the Goop look in one, build a plain HTML artifact from the starter and add the Inter link `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">` (artifacts allow no other font host); when the user picked a built-in artifact type with its own look, keep that type's look.
@@ -113,8 +113,8 @@ Dark: the system setting, or the `dark` / `light` class on `<html>`. Breakpoints
   area under the main series (its colour fading from 22 % to 0), a `.dashed` comparison, each series named in a
   `.tick` at its line's end. Series colours in order `--chart-1` … `--chart-5`; at most five, folding the rest into
   "Other" in `--subtle-foreground`. Bars: flat fills, 2 px top corners, no outlines. A library only as exactly
-  `recharts@2.15.3` (React) or `https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js` (plain HTML),
-  coloured with the same variables, no chart borders.
+  Recharts 2.15.3 (React) or Chart.js 4.4.7, its one-file build from jsDelivr (plain HTML), coloured with the same
+  variables, no chart borders.
 - **Motion:** hover 100 ms; entering 150 ms with `--ease-enter`; no bounces, no long animations.
 - **Phone width:** an app with five places or fewer shows them in a `.g-tabbar` at the foot of the screen below 641 px
   (with it, the sidebar holds down to 641 px); with more, under 760 px, where the sidebar drops, a `.g-seg` or

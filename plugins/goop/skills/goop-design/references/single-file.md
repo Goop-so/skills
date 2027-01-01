@@ -12,5 +12,5 @@
    Inter link from Google Fonts added (a court has held that loading Google Fonts without the visitor's consent
    breaches the GDPR).
 4. One HTML file: all CSS in a `<style>` tag; outside stylesheets may not load. Scripts only from cdn.jsdelivr.net,
-   unpkg.com or cdnjs.cloudflare.com with an exact version. React: `react@19.1.0` and `react-dom@19.1.0` from
-   `https://cdn.jsdelivr.net/npm/...+esm` through an import map, with the same class names (`className="g-card"`).
+   unpkg.com or cdnjs.cloudflare.com with an exact version. React: version 19.1.0 of React and of React DOM,
+   jsDelivr's ES modules, through an import map, with the same class names (`className="g-card"`).
