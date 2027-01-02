@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1, the Claude plugin
+
+- **Nothing the Goop server sends is ever run.** Code arrives as source text: Claude shows you the list of files and writes them itself,
+  inside your project. A finished page is saved with one fixed download line that stands in the plugin; the server gives only the address.
+
 ## 0.5.0, the Claude plugin
 
 The Claude plugin now works through Goop's server alone. The other packages stay at 0.3.5.

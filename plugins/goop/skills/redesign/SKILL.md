@@ -42,8 +42,8 @@ Tidying a page and putting it into a design are two jobs. Done as one they gave 
 
 ## 4. Put it into the design
 
-- **A page that can be one HTML file:** `goop_page` in that design, with the page's own words, prices and name. Save it beside the old one.
-- **A page in a React and Tailwind project:** the design's parts, one by one: `goop_part`, then `goop_install`. Show the list of files
+- **A page that can be one HTML file:** `goop_page` in that design, with the page's own words, prices and name. Save it beside the old one, the way the skill `website` says.
+- **A page in a React and Tailwind project:** the design's parts, one by one: `goop_part`, then `goop_files`. Show the list of files
   first; wait for a yes before one of theirs is overwritten. Move their words, links and logic in.
 - **Their own style stays:** the picked section's arrangement, in their own code, colours and letters.
 

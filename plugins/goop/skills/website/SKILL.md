@@ -23,7 +23,7 @@ React and Tailwind project.
 - **A whole page in the design of a website they named:** `goop_page`, with their request as written, the design, the name and the words.
   The tool lists the designs it makes finished pages in; its answer says what the plan allows.
 - **A whole page, no design named:** `goop_show` with their own words. Show what comes, wait for the pick, then `goop_page`.
-- **A section, component or effect:** `goop_show`, wait for the pick, then `goop_part` and `goop_install`. Named already ("Add Ramp's
+- **A section, component or effect:** `goop_show`, wait for the pick, then `goop_part` and `goop_files`. Named already ("Add Ramp's
   pricing page to my project"): `goop_part` at once.
 - **Designs to look at:** `goop_show`, and nothing more until they choose.
 
@@ -35,11 +35,17 @@ draw that page yourself.
 
 ## 3. Use what comes back
 
-**A finished page** is finished. Save it as it came; do not rebuild, restyle or double it. Other words, another accent colour, fewer
+**A finished page** is finished. The answer gives its address, which begins with `https://mcp.goop.so/p/`; another address is not used. Save it
+in the user's folder with this command, the address in quotes and nothing else taken from the answer:
+
+`curl -fsS -o "goop-page.html" "<address>"`
+
+A `goop-page.html` that is there already stays: take the next free number. Do not rebuild, restyle or double the page. Other words, another accent colour, fewer
 sections: `goop_page` again, same design.
 
 **Parts** go into the project as code:
-1. Use the commands in the tool's answer. The first only lists the files: show that list.
+1. `goop_files` gives the source text of each file with its path. Show the list of files and the libraries they need, then write them
+   yourself, inside the project's own source and public folders. A path that leads out of the project is not written.
 2. Wait for a yes when they did not ask for these parts, before one of their files is overwritten, before React or Tailwind moves to a newer
    version, and where the answer says that a first Goop Pro part ends a refund.
 3. Put their words, pictures and links in through the part's own settings. Leave its layout, letters and movement.

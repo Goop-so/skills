@@ -1,7 +1,7 @@
 {
   "name": "goop",
   "displayName": "Goop",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Claude builds websites, sections, redesigns, app screens and artwork from the designs of real websites and apps, through Goop's server: it shows you designs as pictures, you pick one, and it works from that design's code. Needs a free Goop account: you sign in with your email. Some of it needs Goop Pro.",
   "author": {
     "name": "Goop",

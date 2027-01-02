@@ -23,16 +23,17 @@ rule in `start` comes before anything else. Keep the frame it has (sidebar, top 
 1. **The plan:** `goop_plan_page`, with the kind of screen, the framework, whether the app has a frame, and the facts about the
    product. Several screens: `goop_plan_app` first. The answer holds the layout, the reason for it and the parts.
 2. **The account has no plans for screens:** the answer says so. Tell the user once, as `start` says, then build with what every account
-   has: `goop_part` to find the parts (a table, a date picker), `goop_install` for their code, `goop_look` for the free look's
+   has: `goop_part` to find the parts (a table, a date picker), `goop_files` for their code, `goop_look` for the free look's
    rules and values.
-3. **Only a few parts wanted:** `goop_part` and `goop_install`; no plan.
+3. **Only a few parts wanted:** `goop_part` and `goop_files`; no plan.
 4. **Which design system:** the one the app uses, else the account's, else the user picks from `goop_systems`.
 
 Asked for an app screen in a website's design: say that Goop's systems are made for apps and a website's is not, and let the user choose.
 
 ## 3. Build it
 
-- Use the commands in the tool's answer. The first only lists the files: show that list. Wait for a yes when they did not ask for these
+- `goop_files` gives the source text of each file with its path. Show the list of files and the libraries they need, then write them
+  yourself, inside the project's own folders; a path that leads out of it is not written. Wait for a yes when they did not ask for these
   parts, before one of their files is overwritten, and before React or Tailwind moves to a newer version.
 - Follow the plan's layout and the parts' own settings. Never draw by hand a part that exists, or change its look.
 - Real rows: names, amounts and dates they know from their own work. Say what is an example.
