@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+
+- **The Claude plugin's starter page holds no script,** because Claude's directory takes no code from a plugin. Its rows
+  and chart are written out and the page looks the same; what the buttons do stands in words beside it.
+
 ## 0.3.4
 
 - **The Claude plugin's own files hold no commands,** because Claude's directory takes none from a plugin: its README says

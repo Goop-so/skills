@@ -11,7 +11,7 @@ A worked page in the Goop look: the code block below is the page, whole.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio money</title>
 <style>
-/* Put the code block of assets/goop-css.md here, whole and unchanged: copy it with a command where you can; never trim or approximate it. */
+/* Put the code block of assets/goop-css.md here, whole and unchanged; never trim or approximate it. */
 html, body { margin: 0; }
 </style>
 </head>
@@ -50,13 +50,24 @@ html, body { margin: 0; }
             <section class="g-card"><div class="g-card-body"><span class="g-stat-label">Money out</span>
               <div class="g-stat-row"><span class="g-stat-value">€31,618</span><span class="g-trend down"><svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg>+8%</span></div></div></section>
             <section class="g-card"><div class="g-card-body"><span class="g-stat-label">Balance</span><span class="g-stat-value">€80,782</span></div></section>
-            <section class="g-card"><div class="g-card-body"><span class="g-stat-label">Bills unpaid</span><span class="g-stat-value" id="unpaid">€2,235</span></div></section>
+            <section class="g-card"><div class="g-card-body"><span class="g-stat-label">Bills unpaid</span><span class="g-stat-value">€2,235</span></div></section>
           </div>
 
           <section class="g-card">
             <header class="g-card-header"><div><h2 class="g-card-title">Balance by day</h2><p class="g-card-desc">1 to 17 November, against October</p></div></header>
             <div class="g-card-body">
-              <svg class="g-chart" id="chart" height="240" role="img" aria-label="Balance by day: November above October most days, ending near €80,782"></svg>
+              <div role="img" aria-label="Balance by day: November above October most days, ending near €80,782" style="position:relative;height:240px">
+                <svg class="g-chart" viewBox="0 0 100 208" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:44px;top:8px;width:calc(100% - 108px);height:208px">
+                  <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart-1)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chart-1)" stop-opacity="0"/></linearGradient></defs>
+                  <path class="grid" vector-effect="non-scaling-stroke" d="M0 208H100"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 156H100"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 104H100"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 52H100"/><path class="grid" vector-effect="non-scaling-stroke" d="M0 0H100"/>
+                  <polygon fill="url(#fill)" points="0,74.88 6.25,74.88 12.5,101.92 18.75,97.76 25,91.52 31.25,93.6 37.5,93.6 43.75,87.36 50,87.36 56.25,87.36 62.5,79.04 68.75,81.12 75,81.12 81.25,68.64 87.5,68.64 93.75,70.72 100,39.52 100,208 0,208"/>
+                  <polyline class="line s2 dashed" vector-effect="non-scaling-stroke" points="0,87.36 6.25,87.36 12.5,112.32 18.75,110.24 25,106.08 31.25,106.08 37.5,108.16 43.75,99.84 50,101.92 56.25,101.92 62.5,104 68.75,93.6 75,93.6 81.25,95.68 87.5,87.36 93.75,89.44 100,89.44"/>
+                  <polyline class="line s1" vector-effect="non-scaling-stroke" points="0,74.88 6.25,74.88 12.5,101.92 18.75,97.76 25,91.52 31.25,93.6 37.5,93.6 43.75,87.36 50,87.36 56.25,87.36 62.5,79.04 68.75,81.12 75,81.12 81.25,68.64 87.5,68.64 93.75,70.72 100,39.52"/>
+                </svg>
+                <span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:0;width:36px;text-align:right;top:210px">€0</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:0;width:36px;text-align:right;top:158px">€25k</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:0;width:36px;text-align:right;top:106px">€50k</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:0;width:36px;text-align:right;top:54px">€75k</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:0;width:36px;text-align:right;top:2px">€100k</span>
+                <span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0);bottom:4px;transform:translateX(-50%)">1</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.0625);bottom:4px;transform:translateX(-50%)">2</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.125);bottom:4px;transform:translateX(-50%)">3</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.1875);bottom:4px;transform:translateX(-50%)">4</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.25);bottom:4px;transform:translateX(-50%)">5</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.3125);bottom:4px;transform:translateX(-50%)">6</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.375);bottom:4px;transform:translateX(-50%)">7</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.4375);bottom:4px;transform:translateX(-50%)">8</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.5);bottom:4px;transform:translateX(-50%)">9</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.5625);bottom:4px;transform:translateX(-50%)">10</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.625);bottom:4px;transform:translateX(-50%)">11</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.6875);bottom:4px;transform:translateX(-50%)">12</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.75);bottom:4px;transform:translateX(-50%)">13</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.8125);bottom:4px;transform:translateX(-50%)">14</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.875);bottom:4px;transform:translateX(-50%)">15</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 0.9375);bottom:4px;transform:translateX(-50%)">16</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(44px + (100% - 108px) * 1);bottom:4px;transform:translateX(-50%)">17</span>
+                <span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(100% - 56px);top:41.52px">November</span><span style="position:absolute;color:var(--muted-foreground);font:400 11px/12px var(--font-sans);left:calc(100% - 56px);top:91.44px">October</span>
+              </div>
               <div class="g-legend"><span><i class="g-dot" style="background:var(--chart-1)"></i>November</span><span><i class="g-dot" style="background:var(--chart-2);border-radius:2px"></i>October</span></div>
             </div>
           </section>
@@ -65,11 +76,20 @@ html, body { margin: 0; }
         <div class="g-grid">
           <section class="g-card">
             <header class="g-card-header"><h2 class="g-card-title">Due this week</h2></header>
-            <ul class="g-list" id="due"></ul>
+            <ul class="g-list">
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Business insurance</span><span class="g-row-desc">Due Wednesday, €612</span></div><button class="g-btn sm">Pay</button></li>
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Audio storage</span><span class="g-row-desc">Due Thursday, €1,186</span></div><button class="g-btn sm">Pay</button></li>
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Cloud hosting</span><span class="g-row-desc">Due Friday, €437</span></div><button class="g-btn sm">Pay</button></li>
+            </ul>
           </section>
           <section class="g-card">
             <header class="g-card-header"><h2 class="g-card-title">Latest</h2></header>
-            <ul class="g-list" id="latest"></ul>
+            <ul class="g-list">
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Card payments for November</span><span class="g-row-desc">Today</span></div><span class="g-row-end">+€14,863</span></li>
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Transcription service</span><span class="g-row-desc">Yesterday</span></div><span class="g-row-end">−€6,194</span></li>
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Eastgate Library paid a year</span><span class="g-row-desc">Monday</span></div><span class="g-row-end">+€1,548</span></li>
+              <li class="g-row"><div class="g-row-main"><span class="g-row-title">Train fares</span><span class="g-row-desc">Monday</span></div><span class="g-row-end">−€376</span></li>
+            </ul>
           </section>
         </div>
       </div>
@@ -84,77 +104,6 @@ html, body { margin: 0; }
   </nav>
 </div>
 
-<script>
-  // sample data: a small studio's month
-  const due = [
-    { name: 'Business insurance', when: 'Due Wednesday', amount: 612 },
-    { name: 'Audio storage', when: 'Due Thursday', amount: 1186 },
-    { name: 'Cloud hosting', when: 'Due Friday', amount: 437 },
-  ];
-  const latest = [
-    { name: 'Card payments for November', when: 'Today', amount: 14863 },
-    { name: 'Transcription service', when: 'Yesterday', amount: -6194 },
-    { name: 'Eastgate Library paid a year', when: 'Monday', amount: 1548 },
-    { name: 'Train fares', when: 'Monday', amount: -376 },
-  ];
-  const eur = (n) => (n < 0 ? '−' : '') + '€' + Math.abs(n).toLocaleString('en-GB');
-  const row = (title, desc, end) => {
-    const li = document.createElement('li'); li.className = 'g-row';
-    const main = document.createElement('div'); main.className = 'g-row-main';
-    const t = document.createElement('span'); t.className = 'g-row-title'; t.textContent = title;
-    const d = document.createElement('span'); d.className = 'g-row-desc'; d.textContent = desc;
-    main.append(t, d); li.append(main);
-    if (end) li.append(end);
-    return li;
-  };
-  function drawDue() {
-    const ul = document.getElementById('due'); ul.replaceChildren();
-    if (!due.length) { const e = document.createElement('li'); e.className = 'g-empty'; e.innerHTML = '<strong>All paid</strong>Nothing else is due this week.'; ul.append(e); }
-    due.forEach((bill, i) => {
-      const b = document.createElement('button'); b.className = 'g-btn sm'; b.textContent = 'Pay';
-      b.onclick = () => { latest.unshift({ name: bill.name, when: 'Just now', amount: -bill.amount }); due.splice(i, 1); drawDue(); drawLatest(); toast('Paid ' + bill.name); };
-      ul.append(row(bill.name, bill.when + ', ' + eur(bill.amount), b));
-    });
-    document.getElementById('unpaid').textContent = eur(due.reduce((s, b) => s + b.amount, 0));
-  }
-  function drawLatest() {
-    const ul = document.getElementById('latest'); ul.replaceChildren();
-    latest.slice(0, 5).forEach((t) => { const end = document.createElement('span'); end.className = 'g-row-end'; end.textContent = (t.amount > 0 ? '+' : '') + eur(t.amount); ul.append(row(t.name, t.when, end)); });
-  }
-  function toast(text) {
-    document.querySelector('.g-toast')?.remove();
-    const el = document.createElement('div'); el.className = 'g-toast'; el.setAttribute('role', 'status'); el.textContent = text;
-    document.body.append(el); setTimeout(() => el.remove(), 2400);
-  }
-  // a line chart drawn as SVG: grid, ticks, a soft area under the main series, a dashed comparison
-  const nov = [64, 64, 51, 53, 56, 55, 55, 58, 58, 58, 62, 61, 61, 67, 67, 66, 81];
-  const oct = [58, 58, 46, 47, 49, 49, 48, 52, 51, 51, 50, 55, 55, 54, 58, 57, 57];
-  function drawChart() {
-    const svg = document.getElementById('chart'); const W = svg.clientWidth, H = 240, L = 44, R = 64, T = 8, B = 24;
-    const x = (i) => L + (i * (W - L - R)) / (nov.length - 1), y = (v) => T + (1 - v / 100) * (H - T - B);
-    const line = (d) => d.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
-    const tick = (left, top, words, anchor) => '<text class="tick" x="' + left + '" y="' + top + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + words + '</text>';
-    const path = (kind, d) => '<path class="line ' + kind + '" d="' + d + '"/>';
-    let s = '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart-1)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chart-1)" stop-opacity="0"/></linearGradient></defs>';
-    [0, 25, 50, 75, 100].forEach((v) => { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' + tick(L - 8, y(v) + 4, '€' + (v ? v + 'k' : 0), 'end'); });
-    nov.forEach((_, i) => { s += tick(x(i), H - 6, i + 1, 'middle'); });
-    s += '<path fill="url(#fill)" d="' + line(nov) + 'L' + x(nov.length - 1) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z"/>';
-    s += path('s2 dashed', line(oct)) + path('s1', line(nov));
-    s += tick(W - R + 8, y(nov[nov.length - 1]) + 4, 'November') + tick(W - R + 8, y(oct[oct.length - 1]) + 4, 'October');
-    svg.innerHTML = s;
-  }
-  const places = ['.g-sidebar button', '.g-tabbar button'].map((q) => [...document.querySelectorAll(q)]);
-  places.forEach((list) => list.forEach((btn, i) => btn.onclick = () => {
-    places.forEach((l) => l.forEach((o, j) => (j === i ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current'))));
-    document.querySelector('.g-topbar-title').textContent = places[1][i].textContent;
-  }));
-  document.querySelectorAll('#range button').forEach((b) => b.onclick = () => document.querySelectorAll('#range button').forEach((o) => o.setAttribute('aria-pressed', String(o === b))));
-  document.getElementById('mode').onclick = () => {
-    const root = document.documentElement, dark = root.classList.contains('dark') || (!root.classList.contains('light') && matchMedia('(prefers-color-scheme: dark)').matches);
-    root.classList.toggle('dark', !dark); root.classList.toggle('light', dark);
-  };
-  drawDue(); drawLatest(); drawChart(); addEventListener('resize', drawChart);
-</script>
 </body>
 </html>
 ```

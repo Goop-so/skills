@@ -25,7 +25,7 @@ NEUTRAL = ROOT / "skills" / "goop-design"
 CLAUDE_PLUGIN = ROOT / "plugins" / "goop"
 CLAUDE = CLAUDE_PLUGIN / "skills" / "goop-design"
 DIST = ROOT / "dist"
-VERSION = "0.3.4"
+VERSION = "0.3.5"
 PLUGIN = "goop"
 MCP_URL = "https://mcp.goop.so/mcp"
 # OpenAI's listing uses files mode (no token in any tool answer; apps/pro-server/README.md, "The two paths").
@@ -89,6 +89,14 @@ listed below."""),
          """1. Start from the page in the code block of `assets/starter-html.md` (a worked page: frame, stats, a chart, rows, the
    light/dark switch, the phone tab bar). Put the code block of `assets/goop-css.md` into its `<style>` where the comment
    says, whole and unchanged: move it with a command where you can; where you cannot, write it out exactly as it is."""),
+        ("""then build the user's page from the classes.
+""", """then build the user's page from the classes. The page holds
+   no script; write a small one of your own for what the user's page does. The round button in the top bar puts the
+   class `dark` or `light` on the root element. A press in the range moves `aria-pressed`, one in the sidebar or the tab
+   bar moves `aria-current` and the title in the top bar. A row's button changes its list and the number that counts it,
+   and says so for a moment in a `.g-toast`. The chart fits its card by itself: each point runs from 0 to 100 across, and
+   down from the top in px.
+"""),
         ("""React: `react@19.1.0` and `react-dom@19.1.0` from
    `https://cdn.jsdelivr.net/npm/...+esm` through an import map, with the same class names (`className="g-card"`).""",
          """React: version 19.1.0 of React and of React DOM,
@@ -105,7 +113,10 @@ REFUSED_WORDS = re.compile(
     r"\b(?:npm|npx|pnpm|yarn|pip|brew|curl|wget|bash|sudo)\b|\binstall\w*|\bmarketplace\b|\bcredentials?\b|\bhooks?\b|"
     r"\.mcp\.json|package\.json|settings\.json|CLAUDE\.md|AGENTS\.md|claude (?:plugin|mcp)|(?<!-)--(?:scope|transport|marketplace|allowed)\w*|"
     r"\$\{|\$[A-Z]|&#\w+;|(?<!/)/(?:mcp|plugin)\b", re.I)
-STARTER_COMMENT = ("Put assets/goop.css here", "Put the code block of assets/goop-css.md here")
+# The starter page as Claude's plugin carries it, drawn without a script: 0.3.4 came back for the script's code (2 January
+# 2027, "shell command, variable, or character code"). Its rows and chart are written out; what the script did stands in
+# words in references/single-file.md. Change starter.html, then this one; check_carried compares their first parts.
+CLAUDE_STARTER = ROOT / "tools" / "claude-starter.html"
 
 problems: list[str] = []
 
@@ -145,8 +156,7 @@ def frontmatter(text: str) -> dict:
 
 def carried_block(name: str) -> str:
     """The file as its code block holds it."""
-    text = (NEUTRAL / "assets" / name).read_text()
-    return text.replace(*STARTER_COMMENT) if name == "starter.html" else text
+    return CLAUDE_STARTER.read_text() if name == "starter.html" else (NEUTRAL / "assets" / name).read_text()
 
 
 def carry_files(folder: Path) -> None:
@@ -164,6 +174,12 @@ def carry_files(folder: Path) -> None:
 
 
 def check_carried(folder: Path) -> None:
+    page, whole = CLAUDE_STARTER.read_text(), (NEUTRAL / "assets" / "starter.html").read_text()
+    if "<script" in page:
+        fail("claude: tools/claude-starter.html holds a script, which the check of Claude's directory refuses")
+    first = page.split('<div role="img"')[0].split("</style>")[1]
+    if first != whole.replace(' id="unpaid"', "").split('<svg class="g-chart"')[0].split("</style>")[1]:
+        fail("claude: tools/claude-starter.html no longer starts as starter.html does")
     for name, (md, lang, _) in CARRIED.items():
         blocks = re.findall(r"^```(\w+)\n(.*?)^```$", (folder / "assets" / md).read_text(), re.S | re.M)
         if blocks != [(lang, carried_block(name).rstrip() + "\n")]:
