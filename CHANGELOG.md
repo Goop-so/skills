@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0, the Claude plugin
+
+The Claude plugin now works through Goop's server alone. The other packages stay at 0.3.5.
+
+- **Five skills take the place of the design skill:** `start`, read first, says what Goop can do, what each plan allows and what
+  to say when a call does not work; `website`, `redesign`, `app-screen` and `artwork` each lead Claude through one kind of work with
+  Goop's tools: the design first, then the building, then a look at the result on a wide screen and a phone.
+- **Not connected, Claude says so and where to sign in, and stops.** It makes no page of its own in place of a Goop design.
+- **A redesign** keeps your words and links, goes one job at a time, and ends with before and after and where each change comes from.
+- **The free look is gone from the Claude plugin,** its stylesheets, starter page and icons too. The design skill keeps it, and is still
+  there on its own.
+- **You need a free Goop account** to use the plugin.
+
 ## 0.3.5
 
 - **The Claude plugin's starter page holds no script,** because Claude's directory takes no code from a plugin. Its rows

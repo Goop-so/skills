@@ -18,14 +18,16 @@ Goop (goop.so) is a library of beautifully designed websites and apps, rebuilt a
 
 </div>
 
-The Goop plugin connects your agent to that library. It adds two things:
+The Goop plugin connects your agent to that library. It adds the Goop server, and skills that go with it:
 
 - **The Goop server** (`https://mcp.goop.so/mcp`). Your agent looks up Goop's designs, reads any part's page and
   installs parts into your app; with Goop Pro it also installs whole designs, updates them and plans a page or a whole
   app. You sign in with your email the first time a Goop tool is used. The sections and pages of the
   [website library](https://goop.so/sites?ref=plugin-readme) come through the same server;
   [the whole library](https://goop.so/library?ref=plugin-readme) has the apps too.
-- **The Goop design skill**, MIT-licensed: the look as rules and plain CSS, so even a single HTML page comes back in it,
+- **In Claude: five skills that lead Claude to the server.** You name a design or pick one from pictures, and Claude builds
+  the website, section, redesign, app screen or artwork from it. Not connected, Claude says so and where to sign in.
+- **In Codex and Grok Build: the Goop design skill**, MIT-licensed: the look as rules and plain CSS, so even a single HTML page comes back in it,
   before you sign in too. New apps and screens get the look; in an app that already has its own style, it asks first.
 
 ```
@@ -58,11 +60,11 @@ from Goop's parts.
 
 | | |
 |---|---|
-| **What it is** | The Goop server and the Goop design skill in one plugin. |
+| **What it is** | The Goop server and its skills in one plugin: five for Claude, the Goop design skill for Codex and Grok Build. |
 | **Who it is for** | People who build websites, apps and tools with an AI coding agent and want every screen to look like one product. |
 | **Works with** | Claude Code, Grok Build (formerly Cursor) and Codex. In the Claude app and ChatGPT, add Goop as a connector: [goop.so/docs/connect](https://goop.so/docs/connect?ref=plugin-readme). |
 | **Account** | A Goop account, made the first time you sign in. On a free account your agent installs any single component or website section, a few a day; whole designs, whole website pages, effects, page plans and updates come with Goop Pro ([goop.so/pricing](https://goop.so/pricing?ref=plugin-readme)). |
-| **Licence** | The skill: MIT. Goop's parts: Goop's terms ([goop.so/terms](https://goop.so/terms)). |
+| **Licence** | The skills: MIT. Goop's parts: Goop's terms ([goop.so/terms](https://goop.so/terms)). |
 | **Made by** | Goop ([goop.so](https://goop.so/?ref=plugin-readme)), independent and not affiliated with Anthropic, Anysphere or OpenAI. |
 
 ## Install

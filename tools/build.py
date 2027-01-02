@@ -499,6 +499,9 @@ def pack() -> None:
 
 
 def main() -> None:
+    # The Claude plugin is 0.5.0 (five skills that lead to the Goop server); this script still writes the 0.3.5 one over it.
+    if (ROOT / "plugins/goop/skills/website").exists():
+        sys.exit("✗ plugins/goop is 0.5.0 and this script writes 0.3.5: bring in the next build script first")
     src = SRC.read_text()
     (NEUTRAL / "SKILL.md").write_text(variant(src, "agents"))
     if CLAUDE.exists():
